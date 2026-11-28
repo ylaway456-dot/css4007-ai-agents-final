@@ -1029,3 +1029,58 @@ A-level projects add two further expectations:
 The objective is not to reward the largest application or the most complicated framework.
 
 The objective is to develop students who can design, implement, evaluate, and understand useful AI systems.
+
+
+## Timfy AI — Tool Integration (Week 13)
+
+Timfy AI is an LLM-based agent that helps Grade 11 students prepare for UNT mathematics.
+
+### Available Tools
+
+1. `get_test_results`
+   - Retrieves the original demo diagnostic test results.
+   - Does not accept arguments.
+
+2. `analyze_mistakes`
+   - Identifies weak mathematics topics using test results.
+   - Requires `get_test_results` to run first.
+
+3. `get_student_progress`
+   - Compares two recent diagnostic attempts.
+   - Uses validated demo data exported from Firestore.
+   - Identifies improved and weak topics.
+
+4. `search_question_bank`
+   - Searches for mathematics practice questions.
+   - Accepts topic, difficulty, and limit.
+   - Returns questions without correct answer keys.
+
+### Tool Permissions and Safety
+
+The agent can only execute approved tools.
+
+- Allowed topics: powers, quadratic equations, logarithms, functions.
+- Maximum search limit: 5 questions.
+- Tool arguments are validated before execution.
+- Maximum execution steps: 6 by default.
+- Temporary tool failures can be retried up to two times.
+- The agent records tool calls, execution results, and stopping reasons.
+- The progress tool currently supports only the configured demo student.
+
+### Week 13 Testing
+
+I tested three different student requests:
+
+1. Compare two tests and recommend practice.
+   The agent selected the progress tool and then searched for quadratic equation questions.
+
+2. Request logarithm exercises.
+   The agent initially prioritized another weak topic. I corrected this behavior so explicit student requests take priority.
+
+3. Explain the discriminant.
+   The agent answered correctly without unnecessary tool calls.
+
+All three scenarios were successfully demonstrated after the correction.
+
+The current prototype runs in Google Colab with Node.js and the OpenAI API.
+
