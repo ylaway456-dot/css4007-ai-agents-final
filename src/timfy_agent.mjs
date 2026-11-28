@@ -26,6 +26,16 @@ if (!Number.isInteger(MAX_STEPS) ||
 const MAX_TOOL_CALLS = 8;
 const MAX_TOOL_ATTEMPTS = 12;
 
+
+const explicitPracticeTopic = /подбер|задан|практик|тренир|practice/i.test(request)
+  ? [
+      ["logarithms", /логарифм|logarithm/i],
+      ["powers", /степен|powers/i],
+      ["quadratic_equations", /квадратн|quadratic/i],
+      ["functions", /функци|functions/i]
+    ].find(([, pattern]) => pattern.test(request))?.[0] ?? null
+  : null;
+
 // Agent state
 const state = {
   results: null,
@@ -172,6 +182,12 @@ You are Timfy AI, an assistant for UNT mathematics.
 
 Answer in Russian.
 Use available tools when necessary.
+${explicitPracticeTopic
+  ? `The student explicitly requested ${explicitPracticeTopic}.
+     Call search_question_bank for this topic.
+     Do not replace the student's choice with another topic.
+     Progress analysis is not required for a direct practice request.`
+  : ""}
 
 For test analysis, get results before analyzing mistakes.
 For progress, improvement, or comparison between attempts, use get_student_progress.
@@ -217,6 +233,16 @@ try {
 
     // Model decides to finish
     if (calls.length === 0) {
+      if (explicitPracticeTopic &&
+          !state.practice.some(q => q.topic === explicitPracticeTopic) &&
+          step < MAX_STEPS) {
+        history.push({
+          role: "user",
+          content: `Please call search_question_bank for ${explicitPracticeTopic}.`
+        });
+        continue;
+      }
+
       finalAnswer = response.output_text || "";
       stopReason = "model_finished";
       break;
@@ -281,6 +307,15 @@ try {
     }
 
     if (stopReason === "tool_limit") break;
+
+    if (explicitPracticeTopic &&
+        !state.practice.some(q => q.topic === explicitPracticeTopic) &&
+        step < MAX_STEPS) {
+      history.push({
+        role: "user",
+        content: `Find practice for ${explicitPracticeTopic}, not another topic.`
+      });
+    }
   }
 
   console.log("\n--- MODEL ANSWER ---");
@@ -327,7 +362,9 @@ try {
   const hasRequestedPractice = needsWeakTopicPractice
     ? state.progress?.recommendedTopic === null ||
       state.practice.some(question => question.topic === state.progress?.recommendedTopic)
-    : state.practice.length > 0;
+    : explicitPracticeTopic
+      ? state.practice.some(q => q.topic === explicitPracticeTopic)
+      : state.practice.length > 0;
 
   const completed =
     stopReason === "model_finished" && finalAnswer.trim().length > 0 &&
