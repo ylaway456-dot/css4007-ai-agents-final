@@ -1,37 +1,86 @@
 # Final Report
 
+**Timfy AI · Adaptive practice for UNT mathematics**  
+CSS 4007 · Artificial Intelligence · Individual project
+
 ## Fork URL and Final Commit Hash
 
-TODO
+- [Student fork](https://github.com/ylaway456-dot/css4007-ai-agents-final)
+- [Evaluated implementation](https://github.com/ylaway456-dot/css4007-ai-agents-final/commit/c3561d590da031bfcdcf2584dc6e033f84540f7f) — `c3561d590da031bfcdcf2584dc6e033f84540f7f`
+- [Successful repository checks](https://github.com/ylaway456-dot/css4007-ai-agents-final/actions/runs/49087152673)
+
+The hash above identifies the implementation evaluated on 13 December 2026. The final submission hash will accompany the fork URL after the remaining documentation is committed.
 
 ## Demonstrated Level and Functionality
 
-TODO
+I developed Timfy AI for Grade 11 students preparing for Kazakhstan’s Unified National Testing (UNT). As a mathematics tutor, I wanted to answer a question that a total score leaves open. Which mistake should a student review first, and what should they practise next?
+
+I targeted the A level. Timfy grades eight diagnostic questions, identifies weak topics and selects practice from 40 questions across powers, quadratic equations, logarithms and functions. Students can request a topic directly or ask the agent to analyse their results. The interface is in Russian.
+
+The defense demo starts with a fixed diagnostic profile and accepts four interactive answers. I used Colab and a command-line interface instead of building the web interface proposed initially. Two short rounds let me demonstrate a change in difficulty during the presentation.
 
 ## Setup and Execution
 
-TODO
+The [Colab notebook](../notebooks/Timfy_Defense.ipynb) includes a project snapshot. Cell 1 runs the tests. Cell 2 replays saved evidence. For live use, grant access to the Colab secret `OPENAI_API_KEY`, then enable `LIVE` and `INTERACTIVE` in cell 3. The live mode calls GPT-4.1 mini through the OpenAI Responses API.
+
+For a local run, use Node.js 22 or later, npm and Python 3.10 or later from the repository root.
+
+```bash
+npm test
+python notebooks/defense.py
+```
+
+For live use, set the API key in the environment and run the following commands.
+
+```bash
+npm ci --ignore-scripts
+python notebooks/defense.py --live --interactive
+```
+
+The [walkthrough](../DEFENSE.md) describes the interactive inputs. The separate progress tool expects a Firestore export through `TIMFY_PROGRESS_SNAPSHOT`. The defense demo needs no Firebase account.
 
 ## Architecture and Decisions
 
-TODO
+I separated decisions that require language understanding from calculations that should give the same result every time. The [main agent](../src/timfy_agent.mjs) interprets the request and chooses tools. JavaScript calculates scores, ranks topics by accuracy and flags scores below 75%. The model receives the tool observations before choosing its next action.
+
+The [practice module](../src/adaptive_practice.mjs) starts at medium. A score of 0/2 lowers the next level, 1/2 keeps it unchanged and 2/2 raises it. The [coach](../src/practice_coach.mjs) then uses a required function call to select a review focus and two eligible exercises. The application verifies the IDs and displays the stored worked solution. If a level has fewer than two unused questions, the code selects the nearest level with a full pair.
 
 ## Evaluation Results and Limitations
 
-TODO
+All 71 automated tests passed locally, including 61 project tests and 10 instructor examples. I used scripted model responses to reproduce failures and separate live calls to observe model decisions. The [evaluation report](evaluation-report.md) records the inputs, expected outcomes and evidence.
+
+The most useful failure occurred when I requested five hard logarithm exercises. The model correctly returned the only two available questions, yet the application marked the task complete. I changed the verifier to count distinct matches against the requested quantity. The same request then returned partial completion.
+
+The three controlled practice scenarios produced the expected level changes. They test the logic on simulated answers. They do not establish that students learn faster. In the live demonstration, the recommended exercises covered basic logarithms, while the selected error concerned the quotient rule. A larger bank with more examples per subtopic would make it possible to test closer matches. Quantity detection also depends on common phrasing.
 
 ## Tool Selection Evidence (C/A)
 
-TODO
+| User goal | Observed action | Evidence |
+|---|---|---|
+| Analyse errors and recommend practice | The agent called `get_test_results`, then `analyze_mistakes`, then `search_question_bank`. It answered on step four. | [Recorded workflow](../evaluation/normal_execution.txt) |
+| Request five hard logarithm exercises | The agent searched directly with topic logarithms, difficulty hard and limit 5. | [Search trace](../evaluation/insufficient_data_after.txt) |
+| Compare attempts and find the remaining weakness | In a simulated improvement from 1/8 to 6/8, `get_student_progress` identified powers as the remaining weak topic. | [Week 14 experiment](week-14.md) |
+| Explain the discriminant | The agent answered without a tool call. | [Week 13 observation](week-13.md) |
 
 ## State, Multi-step Trace, and Guardrails (A)
 
-TODO
+The agent keeps diagnostic results, analysis, progress, selected questions, call counters and a trace during execution. The [live run](../evaluation/defense_20261213_081945_449970.json) and [session CSV](../evaluation/adaptive_20261213_081943_955026.csv) show how the state changed.
+
+1. The model requested diagnostic results and then analysed the mistakes. The demo student scored 5/8, including 0/2 on logarithms and 1/2 on powers.
+2. The application selected logarithms. Answers C and A produced 1/2. The next pair stayed at medium.
+3. Answers B and B produced 0/2. The application selected easy exercises and excluded the four attempted IDs.
+4. The coach selected question 129 from errors 128, 129 and 130. It chose exercises 105 and 126. Both passed validation. The coach stopped with `plan_verified`.
+
+The main agent defaults to six steps, eight tool calls and twelve attempts. A temporary failure allows two retries within that budget. One bounded reminder can recover a missing practice search. The coach allows two selection attempts. The application rejects unknown tools, malformed arguments and altered question text. It distinguishes completed, partial, failed and unverified practice outcomes.
+
+The registered tools cannot write to Firestore or select arbitrary paths. The local demo saves evidence files automatically. It does not offer the proposed external plan-saving action. Adding such a tool would require an explicit approval check.
 
 ## Research Paper and Presentation (A)
 
-TODO
+I selected [ToolRobustBench: Stage-Wise Perturbation Evaluation and Failure Diagnosis for Tool-Calling Agents](https://arxiv.org/abs/2608.23635) by YiShan Zheng, Yuan Wu and Yi Chang, first released on 23 August 2026. The paper separates failures at different stages of tool use. My five-question experiment illustrates why this distinction matters. The tool choice and retrieval were correct, but the final completion check was wrong.
+
+For the presentation, I plan to explain how the authors isolate failure stages and compare this approach with my own small set of tests. I did not reproduce their benchmark.
 
 ## AI Assistance Disclosure
 
-TODO
+I used ChatGPT to help develop JavaScript and Python modules, draft practice questions, design tests, debug completion checks, prepare visualizations and edit the documentation. I ran the experiments in Colab, entered the simulated answers and reviewed the resulting traces. ChatGPT also helped replay the saved sessions and check the submitted files against the repository.
