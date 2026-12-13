@@ -1,0 +1,62 @@
+{
+  "goal": "Получи мой результат пробника, проанализируй ошибки и назови самую слабую тему. Пока без упражнений.",
+  "agent": "\nAgent step: 1\nSelected tool: get_test_results\nArguments: {}\n\nAgent step: 2\nSelected tool: analyze_mistakes\nArguments: {}\n\nAgent step: 3\nTask status: completed\n\n--- MODEL ANSWER ---\nВаш результат пробника: 5 правильных ответов из 8. \nСамая слабая тема — логарифмы, по ней вы не дали ни одного правильного ответа (0 из 2). \nТакже стоит обратить внимание на тему степени, где правильных ответов 50% (1 из 2).\n\nЕсли захотите, могу подобрать упражнения для практики по логарифмам или другой теме.\n\n--- VERIFIED STATE ---\nScore: 5 / 8\nWeak topics: [ 'logarithms', 'powers' ]\nRecommended: logarithms\nPractice questions: []\n\nTool calls: 2\nTool attempts: 2\nStopping reason: model_finished\nExecution trace: [\n  {\n    \"step\": 1,\n    \"tool\": \"get_test_results\",\n    \"arguments\": {},\n    \"status\": \"success\",\n    \"attempts\": 1,\n    \"retryTrace\": [\n      {\n        \"attempt\": 1,\n        \"status\": \"success\"\n      }\n    ]\n  },\n  {\n    \"step\": 2,\n    \"tool\": \"analyze_mistakes\",\n    \"arguments\": {},\n    \"status\": \"success\",\n    \"attempts\": 1,\n    \"retryTrace\": [\n      {\n        \"attempt\": 1,\n        \"status\": \"success\"\n      }\n    ]\n  }\n]\n\nVerified completion: true\n",
+  "session": "adaptive_20261213_081943_955026.csv",
+  "plan": {
+    "status": "completed",
+    "stop": "plan_verified",
+    "topic": "logarithms",
+    "rounds": [
+      {
+        "difficulty": "medium",
+        "score": 1,
+        "total": 2
+      },
+      {
+        "difficulty": "medium",
+        "score": 0,
+        "total": 2
+      }
+    ],
+    "mistakes": [
+      128,
+      129,
+      130
+    ],
+    "target": "easy",
+    "difficulty": "easy",
+    "review": {
+      "id": 129,
+      "subtopic": "Разность логарифмов",
+      "question": "Вычислите log₃(54) − log₃(2).",
+      "steps": [
+        "Разделим аргументы. 54 / 2 = 27.",
+        "3³ = 27, поэтому ответ 3."
+      ]
+    },
+    "practice": [
+      {
+        "id": 105,
+        "subtopic": "Определение логарифма",
+        "question": "Вычислите log₂(32)."
+      },
+      {
+        "id": 126,
+        "subtopic": "Логарифм единицы",
+        "question": "Вычислите log₇(1)."
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "select_practice_plan",
+        "arguments": {
+          "focus": 129,
+          "first": 105,
+          "second": 126
+        },
+        "status": "success"
+      }
+    ]
+  }
+}

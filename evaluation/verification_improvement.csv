@@ -1,0 +1,6 @@
+Metric,Before improvement,After improvement
+Requested questions,5,5
+Retrieved questions,2,2
+Task status,Not implemented,Partial
+Verified completion,True,False
+Correct verification,No,Yes

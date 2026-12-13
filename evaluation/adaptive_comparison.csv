@@ -1,0 +1,4 @@
+Scenario,Round 1 Score,Round 2 Score,Initial Difficulty,Final Difficulty,Total Score
+Low performance,0,0,medium,easy,0
+Moderate performance,1,0,medium,medium,1
+High performance,2,2,medium,hard,4

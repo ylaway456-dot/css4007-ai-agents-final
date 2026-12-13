@@ -1,0 +1,5 @@
+topic,round,difficulty,question_id,answer,correct,round_score
+logarithms,1,medium,106,C,True,2
+logarithms,1,medium,128,C,True,2
+logarithms,2,hard,131,B,True,2
+logarithms,2,hard,132,C,True,2

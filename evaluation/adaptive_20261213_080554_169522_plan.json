@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "stop": "plan_verified",
+  "topic": "logarithms",
+  "rounds": [
+    {
+      "difficulty": "medium",
+      "score": 1,
+      "total": 2
+    },
+    {
+      "difficulty": "medium",
+      "score": 0,
+      "total": 2
+    }
+  ],
+  "mistakes": [
+    128,
+    129,
+    130
+  ],
+  "target": "easy",
+  "difficulty": "easy",
+  "review": {
+    "id": 128,
+    "subtopic": "Сумма логарифмов",
+    "question": "Вычислите log₂(5) + log₂(6,4).",
+    "steps": [
+      "Объединим аргументы в произведение. 5 · 6,4 = 32.",
+      "log₂(32) = 5."
+    ]
+  },
+  "practice": [
+    {
+      "id": 125,
+      "subtopic": "Дробный аргумент",
+      "question": "Вычислите log₃(1/27)."
+    },
+    {
+      "id": 127,
+      "subtopic": "Дробное основание",
+      "question": "Вычислите log_(0,5)(8)."
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "tool": "select_practice_plan",
+      "arguments": {
+        "focus": 128,
+        "first": 125,
+        "second": 127
+      },
+      "status": "success"
+    }
+  ]
+}
