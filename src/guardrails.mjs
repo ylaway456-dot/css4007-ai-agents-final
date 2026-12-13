@@ -53,7 +53,7 @@ export function validateToolCall(name, args) {
     throw new Error("Invalid mathematics topic.");
   }
 
-  if (!["easy", "medium", "any"].includes(args.difficulty)) {
+  if (!["easy", "medium", "hard", "any"].includes(args.difficulty)) {
     throw new Error("Invalid difficulty.");
   }
 

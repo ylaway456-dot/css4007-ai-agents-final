@@ -6,7 +6,7 @@ export function search_question_bank({
   topic,
   difficulty = "any",
   limit = 2
-}) {
+}, seenIds = new Set()) {
 
   // Validate topic
   const allowedTopics = [...new Set(practiceBank.map(q => q.topic))];
@@ -16,7 +16,7 @@ export function search_question_bank({
   }
 
   // Validate difficulty
-  if (!["any", "easy", "medium"].includes(difficulty)) {
+  if (!["any", "easy", "medium", "hard"].includes(difficulty)) {
     throw new Error("Invalid difficulty.");
   }
 
@@ -28,6 +28,7 @@ export function search_question_bank({
   // Search for matching questions
   const matches = practiceBank.filter(q =>
     q.topic === topic &&
+    !seenIds.has(q.id) &&
     (difficulty === "any" || q.difficulty === difficulty)
   );
 
