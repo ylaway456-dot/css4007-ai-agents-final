@@ -1,0 +1,3 @@
+,Maximum Steps,Executed Steps,Tool Calls,Stopping Reason,Task Completed
+Restricted Execution,1,1,1,step_limit,False
+Normal Execution,6,4,3,model_finished,True
