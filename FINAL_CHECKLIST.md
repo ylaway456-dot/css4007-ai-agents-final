@@ -1,6 +1,6 @@
 # Final submission checklist
 
-Local verification: Node 22.16.0, 71 research tests and 38 web tests passed.
+Local verification: Node 22.16.0, 71 research tests and 298 web tests passed.
 
 1. Review reports/live-web-evaluation.md, reports/week-16.md, week-17.md and final-report.md. Add actual pilot survey evidence if available; do not invent results.
 2. Copy this repository into the existing Git clone, preserving .git. Review git diff, commit and push. Record the actual final implementation hash in the submission form.
