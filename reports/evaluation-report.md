@@ -37,3 +37,11 @@ Run `node --test tests/agent_safety.test.mjs` to reproduce the [four integration
 ## Limitations
 
 The recorded sessions use simulated answers and a small bank. Two moderate sessions share the same responses and count as one scenario. The [eight plan checks](../evaluation/personalized_evaluation.csv) cover the earlier plan only. They verify constraints and do not rate teaching quality. Results from live calls may vary. A future evaluation should compare subtopic relevance across repeated runs and include unseen student requests.
+
+## Additional evaluation (19 December 2026)
+
+### Real student pilot survey
+Four respondents completed the survey on 16–17 December. Two reported beginner level, one intermediate and one advanced. Overall satisfaction averaged 4.75/5. All four expressed willingness to continue (three Yes, one Probably yes). No respondent reported technical problems in the closed question, but one free-text response noted that the assistant sometimes misunderstands requests. Practice usefulness averaged 5/5 among three valid ratings; one respondent did not rate it. The [aggregate survey results](../evaluation/pilot-survey-summary.csv) exclude personal information. These self-reported perceptions are not objective accuracy or learning-gain measurements. The small convenience sample and possible response bias limit generalization.
+
+### Synthetic component evaluation
+On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluation.mjs` passed 30/30 controlled scenarios: adaptation 12/12, retrieval 8/8, guardrails 6/6 and completion verification 4/4. Synthetic answer patterns represent zero, one or two correct answers across four topics. The tests invoke actual research-agent modules without external API calls. See [script](../evaluation/synthetic-evaluation.mjs) and [results](../evaluation/synthetic-results.csv). These checks overlap conceptually with existing unit tests and are reported separately, not added to the earlier 109-test count. They do not establish live LLM performance, WhatsApp delivery, or learning gains.

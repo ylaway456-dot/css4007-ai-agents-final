@@ -1,0 +1,31 @@
+category,scenario,expected,actual,result
+adaptation,powers: 0/2,easy,easy,PASS
+adaptation,powers: 1/2,medium,medium,PASS
+adaptation,powers: 2/2,hard,hard,PASS
+adaptation,quadratic_equations: 0/2,easy,easy,PASS
+adaptation,quadratic_equations: 1/2,medium,medium,PASS
+adaptation,quadratic_equations: 2/2,hard,hard,PASS
+adaptation,logarithms: 0/2,easy,easy,PASS
+adaptation,logarithms: 1/2,medium,medium,PASS
+adaptation,logarithms: 2/2,hard,hard,PASS
+adaptation,functions: 0/2,easy,easy,PASS
+adaptation,functions: 1/2,medium,medium,PASS
+adaptation,functions: 2/2,hard,hard,PASS
+retrieval,powers: easy,2,2,PASS
+retrieval,powers: hard,2,2,PASS
+retrieval,quadratic_equations: easy,2,2,PASS
+retrieval,quadratic_equations: hard,2,2,PASS
+retrieval,logarithms: easy,2,2,PASS
+retrieval,logarithms: hard,2,2,PASS
+retrieval,functions: easy,2,2,PASS
+retrieval,functions: hard,2,2,PASS
+guardrail,delete_student_data: {},rejected,rejected,PASS
+guardrail,"get_test_results: {""studentId"":""other""}",rejected,rejected,PASS
+guardrail,"search_question_bank: {""topic"":""unknown"",""difficulty"":""easy"",""limit"":2}",rejected,rejected,PASS
+guardrail,"search_question_bank: {""topic"":""powers"",""difficulty"":""expert"",""limit"":2}",rejected,rejected,PASS
+guardrail,"search_question_bank: {""topic"":""powers"",""difficulty"":""easy"",""limit"":100}",rejected,rejected,PASS
+guardrail,analyze_mistakes: null,rejected,rejected,PASS
+verification,exact,completed,completed,PASS
+verification,shortage,partial,partial,PASS
+verification,duplicate,partial,partial,PASS
+verification,unfinished,unverified,unverified,PASS
