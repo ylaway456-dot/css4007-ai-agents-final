@@ -17,7 +17,7 @@ I developed Timfy AI for Grade 11 students preparing for Kazakhstan’s Unified 
 
 I targeted the A level. Timfy grades eight diagnostic questions, identifies weak topics and selects practice from 40 questions across powers, quadratic equations, logarithms and functions. Students can request a topic directly or ask the agent to analyse their results. The interface is in Russian.
 
-The defense demo starts with a fixed diagnostic profile and accepts four interactive answers. I used Colab and a command-line interface instead of building the web interface proposed initially. Two short rounds let me demonstrate a change in difficulty during the presentation.
+The defense demo starts with a fixed diagnostic profile and accepts four interactive answers. The evaluated research implementation uses Colab and a command-line interface. The repository also includes a separate Cloudflare Workers web implementation in `webapp/`, with its own tests and deployment instructions. These implementations are not a single shared runtime. Two short rounds let me demonstrate a change in difficulty during the presentation.
 
 ## Setup and Execution
 
@@ -73,7 +73,7 @@ The agent keeps diagnostic results, analysis, progress, selected questions, call
 
 The main agent defaults to six steps, eight tool calls and twelve attempts. A temporary failure allows two retries within that budget. One bounded reminder can recover a missing practice search. The coach allows two selection attempts. The application rejects unknown tools, malformed arguments and altered question text. It distinguishes completed, partial, failed and unverified practice outcomes.
 
-The registered tools cannot write to Firestore or select arbitrary paths. The local demo saves evidence files automatically. It does not offer the proposed external plan-saving action. Adding such a tool would require an explicit approval check.
+The registered tools cannot write to Firestore or select arbitrary paths. The local demo saves evidence files automatically. The CLI does not offer external plan-saving actions. The separate web application supports administrative plans and parent reports with explicit confirmation. Live external delivery requires configured credentials and has not been verified in this review.
 
 ## Research Paper and Presentation (A)
 
@@ -84,3 +84,7 @@ For the presentation, I plan to explain how the authors isolate failure stages a
 ## AI Assistance Disclosure
 
 I used ChatGPT to help develop JavaScript and Python modules, draft practice questions, design tests, debug completion checks, prepare visualizations and edit the documentation. I ran the experiments in Colab, entered the simulated answers and reviewed the resulting traces. ChatGPT also helped replay the saved sessions and check the submitted files against the repository.
+
+## Deployed Web Application Evaluation
+
+The separate Cloudflare application v17 was evaluated on 19 December. The [live evaluation](live-web-evaluation.md) records calendar availability, student resolution, topic scores, ten retrieved questions, homework preview and parent report preview. The web regression suite passed 38 tests in addition to 71 research tests. Actual WhatsApp delivery, unattended execution and homework publication remain unverified. Survey responses were unavailable. The web analysis is deterministic server-side logic, separate from the research LLM tool-selection loop.

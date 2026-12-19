@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timfy · Практика ЕНТ</title>
+<link rel="stylesheet" href="ent-ai.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="class.css">
+<body><header id="bar"><div class="wrap"><div class="brand">Tim<span>fy</span></div><nav hidden id="nav"><button id="home">Темы</button><button id="mock">Пробник</button><button id="stats">Прогресс</button><button id="workspace">Расписание и ДЗ</button><button id="roster" hidden>Ученики</button></nav><button id="out" hidden>Выйти</button></div></header>
+<main class="wrap"><div id="notice" role="alert"></div>
+<section id="gate" class="box"><b class="cap">МАТЕМАТИКА · ЕНТ</b><h1>Практика между занятиями</h1>
+<p id="loading">Проверяем вход…</p>
+<form id="login" hidden><p>Войди с почтой и паролем от Timfy.</p>
+<label>Электронная почта<input id="email" type="email" required autocomplete="email"></label>
+<label>Пароль<input id="pass" type="password" required autocomplete="current-password"></label>
+<button class="primary">Войти</button><button type="button" id="reset">Забыли пароль?</button>
+<p>Нет аккаунта? <a href="https://studywithtimfy.web.app/register.html" target="_blank" rel="noopener">Зарегистрируйся на Timfy</a> и вернись сюда.</p></form>
+<div id="waiting" hidden><p id="identity"></p>
+<form id="join"><label>Как тебя зовут?<input id="person" required maxlength="60" placeholder="Имя и первая буква фамилии"></label>
+<p>Преподаватель увидит имя, почту, результаты и ответы на задания. Данные группы хранятся в Cloudflare. Вопросы чата обрабатывает Workers AI.</p><button class="primary">Запросить доступ</button></form>
+<div id="pending" hidden><h2>Заявка отправлена</h2><p id="codehint"></p><button class="primary" onclick="location.reload()">Проверить доступ</button></div>
+<details id="pair" hidden><summary>Я преподаватель</summary><form id="activate"><label>Одноразовый код из установщика<input type="password" autocomplete="off" id="secret" required></label><button class="primary">Активировать кабинет</button></form></details></div></section>
+<section id="other" hidden></section><div id="timfy" hidden>
+<header class="ai-head"><div id="who"></div><button id="openchat" hidden type="button" aria-haspopup="dialog" aria-controls="coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19 5 24 5Q19 6 19 10Q18 6 14 5Q18 5 19 0"/></svg>Спросить Timfy</button></header>
+<section class="ai-hero"><div><div class="ai-kicker">ЕНТ  /  ОЧНАЯ ГРУППА</div><h1>Профильная математика</h1>
+<p id="ai-status" role="status">Проверяем доступ…</p></div>
+<svg aria-hidden="true" viewBox="0 0 200 140" fill="none"><g stroke="#fff" stroke-width="1.3"><ellipse cx="100" cy="70" rx="85" ry="32" transform="rotate(-30 100 70)"/><ellipse cx="100" cy="70" rx="85" ry="32" transform="rotate(30 100 70)"/></g><path d="M100 23 Q104 66 144 70 Q104 74 100 117 Q96 74 56 70 Q96 66 100 23" fill="white"/><circle cx="161" cy="29" r="6" fill="#ceff9c"/><circle cx="40" cy="109" r="4" fill="#ffe69b"/></svg>
+</section>
+<div id="ai-work" hidden>
+<div class="ai-columns">
+<dialog class="ai-box" id="coach" aria-labelledby="chatname"><div class="coachtop"><h2 id="chatname">Timfy AI</h2><button type="button" id="closecoach" aria-label="Закрыть чат">×</button></div>
+<p>Задай вопрос по математике. Помню три последние пары сообщений до обновления страницы.</p>
+<div class="ai-presets"><button data-ask="Какие у меня слабые темы по результатам практик?">Мои слабые темы</button><button data-ask="Составь план на три дня по моим последним тренировкам">План на 3 дня</button><button data-ask="Объясни, как складывать логарифмы с одинаковым основанием.">Как складывать логарифмы?</button></div>
+<div id="ai-answer" aria-live="polite" hidden></div>
+<form id="ai-form"><textarea id="ai-message" aria-label="Вопрос по математике" placeholder="Например, как найти корни уравнения?" maxlength="500" required></textarea>
+<button class="ai-primary">Задать вопрос ↗</button></form>
+<small>Вопрос и контекст диалога обрабатывает Cloudflare Workers AI. Не вводи личные данные. Проверяй ответы ИИ.</small>
+<div role="alert" id="coacherror"></div></dialog>
+<section class="ai-box" id="ai-training"><h2>Пробный тест</h2><p>Пробник ЕНТ · 40 заданий · 50 баллов. Без таймера.</p>
+<div id="ai-topics"></div>
+<p id="ai-note"></p>
+</section></div>
+<div id="ai-alert" role="alert"></div>
+</div></div></main><script type="module" src="class.js"></script></body></html>
