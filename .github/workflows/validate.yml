@@ -21,6 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - run: node --test webapp/*.test.mjs webapp/test.mjs
       - run: npm run validate
         env:
           REQUIRED_WEEK: ${{ inputs.required_week }}
