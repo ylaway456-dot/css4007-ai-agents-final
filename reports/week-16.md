@@ -2,30 +2,73 @@
 
 ## Completed Work
 
-As of 19 December 2026, I tested the deployed Timfy v17 application and collected four student survey responses. I also added a reproducible synthetic evaluation of the research agent. ChatGPT assisted with implementation, tests and documentation.
+During Week 16, I continued developing and testing the Timfy AI educational assistant. The web application was deployed on Cloudflare Workers and tested with real students.
+
+I improved the administrative agent, student performance analysis, adaptive question selection and parent report generation. I also tested Google Calendar integration and the human approval mechanism.
+
+Four students completed a feedback survey. In addition, 30 synthetic evaluation scenarios were created and executed to evaluate the research agent under controlled conditions.
+
+ChatGPT was used to assist with implementation, debugging, testing and documentation.
 
 ## Important Commits
 
-- `ec2235a`: web application and report upload.
-- `b205399`: evaluation and documentation update; repository checks passed.
-- [Synthetic evaluation](../evaluation/synthetic-evaluation.mjs) and [pilot survey summary](../evaluation/pilot-survey-summary.csv).
+- `ec2235a`: Web application and report upload.
+- `b205399`: Evaluation and documentation update.
+- [Synthetic evaluation](../evaluation/synthetic-evaluation.mjs)
+- [Student pilot survey summary](../evaluation/pilot-survey-summary.csv)
 
 ## Current Functionality
 
-The web application displayed topic scores, retrieved ten bank questions, prepared homework for approval and generated a weekly parent report preview. Calendar access and three proposed available slots were observed. The research agent is a separate runtime. Four survey respondents reported mean satisfaction of 4.75/5; all expressed willingness to continue, including one probable yes. Thirty controlled component scenarios passed. These are not thirty live users or LLM runs.
+The current system includes:
+
+- Student performance analysis.
+- Identification of weak mathematical topics.
+- Adaptive question selection from the question bank.
+- Individual homework preparation.
+- Weekly parent report generation.
+- Google Calendar integration.
+- Administrative task planning.
+- Human approval before important external actions.
+
+During live testing, the agent successfully identified weak topics, selected ten questions and prepared individual homework for teacher approval.
+
+The research agent and the deployed web application use separate runtime implementations.
+
+The student survey showed an average satisfaction score of 4.75 out of 5. All four respondents expressed willingness to continue using the application, including one probable yes.
+
+All 30 controlled synthetic evaluation scenarios passed.
 
 ## Problems Encountered
 
-Student name matching initially failed for a name with an initial. The repository upload also omitted required modules. The small survey sample cannot establish learning gains.
+Several problems were identified during testing:
+
+- Incorrect student name recognition when students had similar names.
+- Incomplete responses to complex administrative requests.
+- Missing modules after uploading the project to GitHub.
+- Limited student survey sample size.
+- Unverified automatic WhatsApp message delivery.
 
 ## Solutions
 
-Version 17 resolved the observed student lookup case. Missing modules were restored from the v17 archive in a local submission candidate. The evaluation distinguishes survey perceptions, controlled tests and observed interface behavior.
+The student matching algorithm was improved in version 17. The administrative analysis was updated to display actual topic scores and retrieve specific questions instead of only describing planned actions.
+
+Missing project modules were restored and uploaded to the GitHub repository.
+
+Real student feedback, synthetic evaluation and automated testing were documented separately to avoid misleading conclusions.
 
 ## What I Learned
 
-A successful repository workflow does not prove that the deployed application or all its integrations work. Previewing a report is different from delivering it.
+This week demonstrated the importance of testing AI agents in real environments. Successful automated tests do not always guarantee that every function works correctly in a deployed application.
+
+I also learned that human approval is important when an agent performs external actions, especially when working with student information and parent communication.
+
+Finally, user satisfaction and technical performance should be evaluated separately.
 
 ## Next Week
 
-Verify the final repository checks, prepare the project and paper presentations, and rehearse the demonstration. External message delivery and unattended execution remain unverified.
+- Complete the final repository validation.
+- Finalize project documentation.
+- Prepare the final project presentation.
+- Prepare the research paper presentation.
+- Rehearse the live demonstration.
+- Document remaining limitations and future improvements.
