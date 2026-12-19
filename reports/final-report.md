@@ -96,3 +96,7 @@ Four respondents completed the survey on 16–17 December. Two reported beginner
 
 ### Synthetic component evaluation
 On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluation.mjs` passed 30/30 controlled scenarios: adaptation 12/12, retrieval 8/8, guardrails 6/6 and completion verification 4/4. Synthetic answer patterns represent zero, one or two correct answers across four topics. The tests invoke actual research-agent modules without external API calls. See [script](../evaluation/synthetic-evaluation.mjs) and [results](../evaluation/synthetic-results.csv). These checks overlap conceptually with existing unit tests and are reported separately, not added to the earlier 109-test count. They do not establish live LLM performance, WhatsApp delivery, or learning gains.
+
+## Final local regression (19 December 2026)
+
+After restoring missing web modules, the expanded web suite passed 298/298 and the research suite passed 71/71. See [local regression summary](../evaluation/final-regression.md). This supersedes the earlier web subset count for the local candidate only; remote CI and production delivery remain unverified.

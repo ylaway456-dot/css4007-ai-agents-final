@@ -1,0 +1,25 @@
+name = "timfy-ent-pilot"
+main = "worker/main.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+keep_vars = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "CLASS"
+class_name = "Classroom"
+
+[[migrations]]
+tag = "class-v1"
+new_sqlite_classes = ["Classroom"]
+
+
+[triggers]
+crons = ["*/15 * * * *"]
