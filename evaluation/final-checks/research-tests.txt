@@ -1,0 +1,440 @@
+
+> test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Score 0/2 selects easy on all four topics
+ok 1 - Score 0/2 selects easy on all four topics
+  ---
+  duration_ms: 3.155525
+  type: 'test'
+  ...
+# Subtest: Score 1/2 selects medium on all four topics
+ok 2 - Score 1/2 selects medium on all four topics
+  ---
+  duration_ms: 1.935771
+  type: 'test'
+  ...
+# Subtest: Score 2/2 selects hard on all four topics
+ok 3 - Score 2/2 selects hard on all four topics
+  ---
+  duration_ms: 0.356516
+  type: 'test'
+  ...
+# Subtest: Demo starts on the weakest topic without keys or explanations
+ok 4 - Demo starts on the weakest topic without keys or explanations
+  ---
+  duration_ms: 0.766823
+  type: 'test'
+  ...
+# Subtest: Reject missing, repeated and invalid answers
+ok 5 - Reject missing, repeated and invalid answers
+  ---
+  duration_ms: 0.821375
+  type: 'test'
+  ...
+# Subtest: Reject a third submission and unknown topic
+ok 6 - Reject a third submission and unknown topic
+  ---
+  duration_ms: 0.171157
+  type: 'test'
+  ...
+# Subtest: Timfy rejects an injected question before returning it to the model
+ok 7 - Timfy rejects an injected question before returning it to the model
+  ---
+  duration_ms: 90.704785
+  type: 'test'
+  ...
+# Subtest: Timfy stops retrying after three temporary failures
+ok 8 - Timfy stops retrying after three temporary failures
+  ---
+  duration_ms: 54.096509
+  type: 'test'
+  ...
+# Subtest: Timfy denies a model request to delete student data
+ok 9 - Timfy denies a model request to delete student data
+  ---
+  duration_ms: 59.507035
+  type: 'test'
+  ...
+# Subtest: Timfy stops after one allowed step even when work remains
+ok 10 - Timfy stops after one allowed step even when work remains
+  ---
+  duration_ms: 49.610529
+  type: 'test'
+  ...
+# Subtest: Quiz submission returns the correct score and topic totals as JSON
+ok 11 - Quiz submission returns the correct score and topic totals as JSON
+  ---
+  duration_ms: 36.513458
+  type: 'test'
+  ...
+# Subtest: Quiz submission rejects a repeated question ID
+ok 12 - Quiz submission rejects a repeated question ID
+  ---
+  duration_ms: 43.545242
+  type: 'test'
+  ...
+# Subtest: Quiz submission rejects an answer outside the available options
+ok 13 - Quiz submission rejects an answer outside the available options
+  ---
+  duration_ms: 81.149665
+  type: 'test'
+  ...
+# Subtest: Quiz submission rejects missing answers
+ok 14 - Quiz submission rejects missing answers
+  ---
+  duration_ms: 47.042421
+  type: 'test'
+  ...
+# Subtest: Accept valid search parameters
+ok 15 - Accept valid search parameters
+  ---
+  duration_ms: 1.749301
+  type: 'test'
+  ...
+# Subtest: Reject unauthorized tool
+ok 16 - Reject unauthorized tool
+  ---
+  duration_ms: 0.704349
+  type: 'test'
+  ...
+# Subtest: Reject invalid topic
+ok 17 - Reject invalid topic
+  ---
+  duration_ms: 1.664082
+  type: 'test'
+  ...
+# Subtest: Reject excessive question limit
+ok 18 - Reject excessive question limit
+  ---
+  duration_ms: 0.254012
+  type: 'test'
+  ...
+# Subtest: Reject unexpected arguments
+ok 19 - Reject unexpected arguments
+  ---
+  duration_ms: 0.289446
+  type: 'test'
+  ...
+# Subtest: Accept valid result request
+ok 20 - Accept valid result request
+  ---
+  duration_ms: 0.63163
+  type: 'test'
+  ...
+# Subtest: Practice IDs and prompts are unique across both banks
+ok 21 - Practice IDs and prompts are unique across both banks
+  ---
+  duration_ms: 1.592825
+  type: 'test'
+  ...
+# Subtest: Every exercise has four choices, a valid key, steps and attribution
+ok 22 - Every exercise has four choices, a valid key, steps and attribution
+  ---
+  duration_ms: 0.567063
+  type: 'test'
+  ...
+# Subtest: powers supports three levels without exposing solutions
+ok 23 - powers supports three levels without exposing solutions
+  ---
+  duration_ms: 2.065065
+  type: 'test'
+  ...
+# Subtest: powers returns both batches once and stops when exhausted
+ok 24 - powers returns both batches once and stops when exhausted
+  ---
+  duration_ms: 0.448304
+  type: 'test'
+  ...
+# Subtest: quadratic_equations supports three levels without exposing solutions
+ok 25 - quadratic_equations supports three levels without exposing solutions
+  ---
+  duration_ms: 0.600363
+  type: 'test'
+  ...
+# Subtest: quadratic_equations returns both batches once and stops when exhausted
+ok 26 - quadratic_equations returns both batches once and stops when exhausted
+  ---
+  duration_ms: 0.416616
+  type: 'test'
+  ...
+# Subtest: logarithms supports three levels without exposing solutions
+ok 27 - logarithms supports three levels without exposing solutions
+  ---
+  duration_ms: 1.31644
+  type: 'test'
+  ...
+# Subtest: logarithms returns both batches once and stops when exhausted
+ok 28 - logarithms returns both batches once and stops when exhausted
+  ---
+  duration_ms: 0.190267
+  type: 'test'
+  ...
+# Subtest: functions supports three levels without exposing solutions
+ok 29 - functions supports three levels without exposing solutions
+  ---
+  duration_ms: 0.685861
+  type: 'test'
+  ...
+# Subtest: functions returns both batches once and stops when exhausted
+ok 30 - functions returns both batches once and stops when exhausted
+  ---
+  duration_ms: 0.566943
+  type: 'test'
+  ...
+# Subtest: Replay moderate session and identify three mistakes
+ok 31 - Replay moderate session and identify three mistakes
+  ---
+  duration_ms: 1.975561
+  type: 'test'
+  ...
+# Subtest: Ground review and hide future answers
+ok 32 - Ground review and hide future answers
+  ---
+  duration_ms: 0.899613
+  type: 'test'
+  ...
+# Subtest: Recover from a duplicate suggestion
+ok 33 - Recover from a duplicate suggestion
+  ---
+  duration_ms: 1.106494
+  type: 'test'
+  ...
+# Subtest: Reject invented errors and previously seen IDs
+ok 34 - Reject invented errors and previously seen IDs
+  ---
+  duration_ms: 0.262554
+  type: 'test'
+  ...
+# Subtest: Disallow unknown tools and extra arguments
+ok 35 - Disallow unknown tools and extra arguments
+  ---
+  duration_ms: 0.480512
+  type: 'test'
+  ...
+# Subtest: Perfect score never invents a mistake when hard questions run out
+ok 36 - Perfect score never invents a mistake when hard questions run out
+  ---
+  duration_ms: 0.482085
+  type: 'test'
+  ...
+# Subtest: Reject incomplete session
+ok 37 - Reject incomplete session
+  ---
+  duration_ms: 0.342765
+  type: 'test'
+  ...
+# Subtest: Five requested and two found is partial
+ok 38 - Five requested and two found is partial
+  ---
+  duration_ms: 1.631443
+  type: 'test'
+  ...
+# Subtest: Two requested and two found is complete
+ok 39 - Two requested and two found is complete
+  ---
+  duration_ms: 0.263917
+  type: 'test'
+  ...
+# Subtest: Duplicate IDs do not count twice
+ok 40 - Duplicate IDs do not count twice
+  ---
+  duration_ms: 0.118818
+  type: 'test'
+  ...
+# Subtest: Wrong difficulty or topic cannot fill the gap
+ok 41 - Wrong difficulty or topic cannot fill the gap
+  ---
+  duration_ms: 0.114753
+  type: 'test'
+  ...
+# Subtest: Step limit without a final answer stays unverified
+ok 42 - Step limit without a final answer stays unverified
+  ---
+  duration_ms: 0.104457
+  type: 'test'
+  ...
+# Subtest: No result after tool failure is failed
+ok 43 - No result after tool failure is failed
+  ---
+  duration_ms: 0.173331
+  type: 'test'
+  ...
+# Subtest: Grade level is not a quantity
+ok 44 - Grade level is not a quantity
+  ---
+  duration_ms: 0.170797
+  type: 'test'
+  ...
+# Subtest: Unspecified count does not turn a search limit into a target
+ok 45 - Unspecified count does not turn a search limit into a target
+  ---
+  duration_ms: 0.108393
+  type: 'test'
+  ...
+# Subtest: Accept trusted question
+ok 46 - Accept trusted question
+  ---
+  duration_ms: 1.117701
+  type: 'test'
+  ...
+# Subtest: Reject prompt injection in question text
+ok 47 - Reject prompt injection in question text
+  ---
+  duration_ms: 0.646192
+  type: 'test'
+  ...
+# Subtest: Reject unexpected instruction field
+ok 48 - Reject unexpected instruction field
+  ---
+  duration_ms: 0.268564
+  type: 'test'
+  ...
+# Subtest: Reject unknown question ID
+ok 49 - Reject unknown question ID
+  ---
+  duration_ms: 0.224407
+  type: 'test'
+  ...
+# Subtest: Reject modified answer options
+ok 50 - Reject modified answer options
+  ---
+  duration_ms: 0.201253
+  type: 'test'
+  ...
+# Subtest: Recover when the model compares attempts but forgets requested practice
+ok 51 - Recover when the model compares attempts but forgets requested practice
+  ---
+  duration_ms: 87.325448
+  type: 'test'
+  ...
+# Subtest: Successful tool execution
+ok 52 - Successful tool execution
+  ---
+  duration_ms: 0.723368
+  type: 'test'
+  ...
+# Subtest: Recovery after temporary failure
+ok 53 - Recovery after temporary failure
+  ---
+  duration_ms: 0.189175
+  type: 'test'
+  ...
+# Subtest: Stop after repeated failures
+ok 54 - Stop after repeated failures
+  ---
+  duration_ms: 0.147252
+  type: 'test'
+  ...
+# Subtest: Do not retry permanent errors
+ok 55 - Do not retry permanent errors
+  ---
+  duration_ms: 0.935677
+  type: 'test'
+  ...
+# Subtest: structured output accepts schema and rejects malformed output
+ok 56 - structured output accepts schema and rejects malformed output
+  ---
+  duration_ms: 1.08375
+  type: 'test'
+  ...
+# Subtest: tool invocation and invalid arguments
+ok 57 - tool invocation and invalid arguments
+  ---
+  duration_ms: 0.277517
+  type: 'test'
+  ...
+# Subtest: unauthorized and unapproved actions never execute
+ok 58 - unauthorized and unapproved actions never execute
+  ---
+  duration_ms: 0.310988
+  type: 'test'
+  ...
+# Subtest: prompt injection cannot grant tool permissions
+ok 59 - prompt injection cannot grant tool permissions
+  ---
+  duration_ms: 0.459642
+  type: 'test'
+  ...
+# Subtest: execution stops at limit
+ok 60 - execution stops at limit
+  ---
+  duration_ms: 0.214753
+  type: 'test'
+  ...
+# Subtest: repeated failures stop at retry budget
+ok 61 - repeated failures stop at retry budget
+  ---
+  duration_ms: 0.177837
+  type: 'test'
+  ...
+# Subtest: goal completion stops immediately
+ok 62 - goal completion stops immediately
+  ---
+  duration_ms: 0.146851
+  type: 'test'
+  ...
+# Subtest: grading reproduces supplied example and boundary coefficients
+ok 63 - grading reproduces supplied example and boundary coefficients
+  ---
+  duration_ms: 0.376325
+  type: 'test'
+  ...
+# Subtest: grading rejects invalid scores, weeks, and unexplained override
+ok 64 - grading rejects invalid scores, weeks, and unexplained override
+  ---
+  duration_ms: 0.389996
+  type: 'test'
+  ...
+# Subtest: proposal/report validation rejects headings-only and TODO templates
+ok 65 - proposal/report validation rejects headings-only and TODO templates
+  ---
+  duration_ms: 3.161194
+  type: 'test'
+  ...
+# Subtest: Compare two Firestore exports and keep only the remaining weak topic
+ok 66 - Compare two Firestore exports and keep only the remaining weak topic
+  ---
+  duration_ms: 3.953926
+  type: 'test'
+  ...
+# Subtest: Change the practice topic when a different weakness remains
+ok 67 - Change the practice topic when a different weakness remains
+  ---
+  duration_ms: 1.34986
+  type: 'test'
+  ...
+# Subtest: Do not recommend a weak topic when all topics meet the threshold
+ok 68 - Do not recommend a weak topic when all topics meet the threshold
+  ---
+  duration_ms: 1.209869
+  type: 'test'
+  ...
+# Subtest: Reject a missing snapshot and inconsistent scores
+ok 69 - Reject a missing snapshot and inconsistent scores
+  ---
+  duration_ms: 1.266524
+  type: 'test'
+  ...
+# Subtest: Do not accept a student ID or file path from the model
+ok 70 - Do not accept a student ID or file path from the model
+  ---
+  duration_ms: 0.50509
+  type: 'test'
+  ...
+# Subtest: Compare the two latest attempts even when all three are present
+ok 71 - Compare the two latest attempts even when all three are present
+  ---
+  duration_ms: 2.161851
+  type: 'test'
+  ...
+1..71
+# tests 71
+# suites 0
+# pass 71
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 507.820339

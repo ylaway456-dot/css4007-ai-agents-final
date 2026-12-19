@@ -1,0 +1,248 @@
+TAP version 13
+# (node:2647) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict adaptation configuration
+ok 1 - strict adaptation configuration
+  ---
+  duration_ms: 1.409299
+  type: 'test'
+  ...
+# Subtest: analysis uses exact graded results, periods, blanks, homework and historical uncertainty
+ok 2 - analysis uses exact graded results, periods, blanks, homework and historical uncertainty
+  ---
+  duration_ms: 4.3622
+  type: 'test'
+  ...
+# Subtest: teacher-only drafts, no data/calendar blocked, and no publication without approval
+ok 3 - teacher-only drafts, no data/calendar blocked, and no publication without approval
+  ---
+  duration_ms: 40.171028
+  type: 'test'
+  ...
+# Subtest: Sunday cron creates one draft per enabled student, reserves slots across pending plans, skips declined and disabled
+ok 4 - Sunday cron creates one draft per enabled student, reserves slots across pending plans, skips declined and disabled
+  ---
+  duration_ms: 13.699561
+  type: 'test'
+  ...
+# Subtest: small bank reduces task counts without duplicates; external write errors are visible and not retried
+ok 5 - small bank reduces task counts without duplicates; external write errors are visible and not retried
+  ---
+  duration_ms: 6.221205
+  type: 'test'
+  ...
+# Subtest: automatic run refreshes an earlier blocked manual draft after the student completes a test
+ok 6 - automatic run refreshes an earlier blocked manual draft after the student completes a test
+  ---
+  duration_ms: 5.411397
+  type: 'test'
+  ...
+# Subtest: adaptive workspace UI saves settings, prepares a preview, and requires separate approval
+ok 7 - adaptive workspace UI saves settings, prepares a preview, and requires separate approval
+  ---
+  duration_ms: 16.954707
+  type: 'test'
+  ...
+# Subtest: diagnostic UI previews tasks before assignment and shows checked result with queued follow-up
+ok 8 - diagnostic UI previews tasks before assignment and shows checked result with queued follow-up
+  ---
+  duration_ms: 2.445588
+  type: 'test'
+  ...
+# Subtest: read-only analysis returns actual bank items and report
+ok 9 - read-only analysis returns actual bank items and report
+  ---
+  duration_ms: 5.702245
+  type: 'test'
+  ...
+# Subtest: missing evidence is not mastery
+ok 10 - missing evidence is not mastery
+  ---
+  duration_ms: 1.234457
+  type: 'test'
+  ...
+# Subtest: duplicate first names: initial wins, bare name requires clarification
+ok 11 - duplicate first names: initial wins, bare name requires clarification
+  ---
+  duration_ms: 0.788856
+  type: 'test'
+  ...
+# Subtest: bulk parent reports require admin confirmation and consume token once
+ok 12 - bulk parent reports require admin confirmation and consume token once
+  ---
+  duration_ms: 20.420048
+  type: 'test'
+  ...
+# (node:2686) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: diagnostic contains 30 distinct bank tasks on fifteen topics; unknown is graded as blank
+ok 13 - diagnostic contains 30 distinct bank tasks on fifteen topics; unknown is graded as blank
+  ---
+  duration_ms: 5.302814
+  type: 'test'
+  ...
+# Subtest: diagnostic is prepared without data, teacher-only approval, grade is private and follow-up is queued
+ok 14 - diagnostic is prepared without data, teacher-only approval, grade is private and follow-up is queued
+  ---
+  duration_ms: 59.840637
+  type: 'test'
+  ...
+# Subtest: Sunday automation proposes diagnostics but never assigns them without approval
+ok 15 - Sunday automation proposes diagnostics but never assigns them without approval
+  ---
+  duration_ms: 13.04733
+  type: 'test'
+  ...
+# Subtest: ordinary training supersedes an unassigned diagnostic
+ok 16 - ordinary training supersedes an unassigned diagnostic
+  ---
+  duration_ms: 13.484657
+  type: 'test'
+  ...
+# Subtest: calendar failure after diagnostic does not lose results; manual retry works
+ok 17 - calendar failure after diagnostic does not lose results; manual retry works
+  ---
+  duration_ms: 24.10551
+  type: 'test'
+  ...
+# Subtest: homework grading checks server answer and rejects incomplete answers
+ok 18 - homework grading checks server answer and rejects incomplete answers
+  ---
+  duration_ms: 1.321487
+  type: 'test'
+  ...
+# Subtest: calendar personal event uses requested end and no attendees
+ok 19 - calendar personal event uses requested end and no attendees
+  ---
+  duration_ms: 17.856382
+  type: 'test'
+  ...
+# Subtest: Almaty wall clock is preserved independently of runtime timezone
+ok 20 - Almaty wall clock is preserved independently of runtime timezone
+  ---
+  duration_ms: 0.269626
+  type: 'test'
+  ...
+# Subtest: explicit inclusive end caps each weekday at six occurrences
+ok 21 - explicit inclusive end caps each weekday at six occurrences
+  ---
+  duration_ms: 1.195177
+  type: 'test'
+  ...
+# Subtest: automation skips completed homework and delivers pending notice
+ok 22 - automation skips completed homework and delivers pending notice
+  ---
+  duration_ms: 0.659722
+  type: 'test'
+  ...
+# (node:2708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PDF material export protects answers and other students records
+ok 23 - PDF material export protects answers and other students records
+  ---
+  duration_ms: 55.409945
+  type: 'test'
+  ...
+# Subtest: PDF writer produces unicode searchable text with multiple pages and student mark
+ok 24 - PDF writer produces unicode searchable text with multiple pages and student mark
+  ---
+  duration_ms: 75.717021
+  type: 'test'
+  ...
+# (node:2724) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: report range uses Monday and Almaty time; contacts use international format
+ok 25 - report range uses Monday and Almaty time; contacts use international format
+  ---
+  duration_ms: 1.184181
+  type: 'test'
+  ...
+# Subtest: report reflects only observed attendance, homework deadlines and saved test results
+ok 26 - report reflects only observed attendance, homework deadlines and saved test results
+  ---
+  duration_ms: 30.552855
+  type: 'test'
+  ...
+# Subtest: manual link uses exact recipient and URL-encoded report with no credentials
+ok 27 - manual link uses exact recipient and URL-encoded report with no credentials
+  ---
+  duration_ms: 13.235283
+  type: 'test'
+  ...
+# Subtest: guardian contact and report actions are private, and old Meta routes are disabled
+ok 28 - guardian contact and report actions are private, and old Meta routes are disabled
+  ---
+  duration_ms: 9.798995
+  type: 'test'
+  ...
+# Subtest: manual sent marking is an explicit separate action, not proof of delivery
+ok 29 - manual sent marking is an explicit separate action, not proof of delivery
+  ---
+  duration_ms: 9.160646
+  type: 'test'
+  ...
+# Subtest: changed guardian number invalidates old snapshot and current/previous periods differ
+ok 30 - changed guardian number invalidates old snapshot and current/previous periods differ
+  ---
+  duration_ms: 4.336181
+  type: 'test'
+  ...
+# Subtest: preview does not send or store settings; link opens draft and marking is explicit
+ok 31 - preview does not send or store settings; link opens draft and marking is explicit
+  ---
+  duration_ms: 6.432042
+  type: 'test'
+  ...
+# Subtest: attendance appears only after lesson end and is saved explicitly
+ok 32 - attendance appears only after lesson end and is saved explicitly
+  ---
+  duration_ms: 0.334143
+  type: 'test'
+  ...
+# Subtest: PPTX uses editable text and exactly two original decorative layouts
+ok 33 - PPTX uses editable text and exactly two original decorative layouts
+  ---
+  duration_ms: 22.520942
+  type: 'test'
+  ...
+# Subtest: PPTX theory and formatting cover all bank topics and longest questions/solutions
+ok 34 - PPTX theory and formatting cover all bank topics and longest questions/solutions
+  ---
+  duration_ms: 487.614584
+  type: 'test'
+  ...
+# (node:2757) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: compound command recognized; availability only not treated as creation
+ok 35 - compound command recognized; availability only not treated as creation
+  ---
+  duration_ms: 1.534668
+  type: 'test'
+  ...
+# Subtest: next week is calculated on the server in Almaty, including a Sunday and Monday boundary
+ok 36 - next week is calculated on the server in Almaty, including a Sunday and Monday boundary
+  ---
+  duration_ms: 1.167396
+  type: 'test'
+  ...
+# Subtest: weak topics based on saved errors and distinct tasks from bank
+ok 37 - weak topics based on saved errors and distinct tasks from bank
+  ---
+  duration_ms: 0.929517
+  type: 'test'
+  ...
+# Subtest: full preview and confirmation: all 3 calendars, conflicts, persisted tasks, no duplicate IDs
+ok 38 - full preview and confirmation: all 3 calendars, conflicts, persisted tasks, no duplicate IDs
+  ---
+  duration_ms: 37.205464
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 930.966812

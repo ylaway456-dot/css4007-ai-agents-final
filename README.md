@@ -65,3 +65,7 @@ The [practice module](src/adaptive_practice.mjs) starts at medium and changes th
 The Colab and command-line prototype uses anonymous demo data. The level changes are deterministic rules. The examples measure routing, scoring and verification on controlled inputs. They do not establish learning gains or predict an official UNT score. Topic matching can miss a specific subskill. Quantity detection covers common request patterns and may misread unusual phrasing. No-repeat checks apply within a session.
 
 ChatGPT assisted with implementation, exercises, automated tests, debugging, analysis and documentation. See the [proposal](reports/proposal.md), [Week 15 report](reports/week-15.md) and [research selection](reports/paper-selection.md).
+
+## Deployed application (v17)
+
+The separate Cloudflare implementation is in [webapp](webapp/). See [live evaluation](reports/live-web-evaluation.md) and [submission checklist](FINAL_CHECKLIST.md). Run `cd webapp` then `node --test *.test.mjs` for its 38 regression tests. The research suite has 71 tests.
