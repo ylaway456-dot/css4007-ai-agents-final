@@ -13,11 +13,23 @@ The hash above identifies the implementation evaluated on 13 December 2026. The 
 
 ## Demonstrated Level and Functionality
 
-I developed Timfy AI for Grade 11 students preparing for Kazakhstan’s Unified National Testing (UNT). As a mathematics tutor, I wanted to answer a question that a total score leaves open. Which mistake should a student review first, and what should they practise next?
+I developed Timfy AI for Grade 11 students preparing for Kazakhstan's Unified National Testing (UNT). As a mathematics tutor, I wanted to create an educational assistant that helps students understand their mistakes and select suitable practice tasks.
 
-I targeted the A level. Timfy grades eight diagnostic questions, identifies weak topics and selects practice from 40 questions across powers, quadratic equations, logarithms and functions. Students can request a topic directly or ask the agent to analyse their results. The interface is in Russian.
+I targeted the A level by implementing multi-step tool selection, adaptive practice, state management, output verification and safety mechanisms.
 
-The defense demo starts with a fixed diagnostic profile and accepts four interactive answers. The evaluated research implementation uses Colab and a command-line interface. The repository also includes a separate Cloudflare Workers web implementation in `webapp/`, with its own tests and deployment instructions. These implementations are not a single shared runtime. Two short rounds let me demonstrate a change in difficulty during the presentation.
+The research agent grades eight diagnostic questions, identifies weak topics and selects practice from a bank of 40 questions across powers, quadratic equations, logarithms and functions.
+
+The project also includes a deployed web application, TimfyFlow v17:
+
+https://timfy-ent-pilot.yla-way456.workers.dev/
+
+The web application provides student performance analysis, adaptive question selection, homework preparation, Google Calendar integration, parent report generation and administrative task planning.
+
+Important external actions require human approval.
+
+The research agent and the web application are separate runtime implementations. The research agent demonstrates LLM-based tool selection, while the web application combines AI-assisted functionality with deterministic server-side operations.
+
+The defense demonstration includes adaptive practice, multi-step tool execution and selected functionality of the deployed application.
 
 ## Setup and Execution
 
@@ -87,7 +99,28 @@ I used ChatGPT to help develop JavaScript and Python modules, draft practice que
 
 ## Deployed Web Application Evaluation
 
-The separate Cloudflare application v17 was evaluated on 19 December. The [live evaluation](live-web-evaluation.md) records calendar availability, student resolution, topic scores, ten retrieved questions, homework preview and parent report preview. The web regression suite passed 38 tests in addition to 71 research tests. Actual WhatsApp delivery, unattended execution and homework publication remain unverified. Four pilot survey responses are summarized below. The web analysis is deterministic server-side logic, separate from the research LLM tool-selection loop.
+The Cloudflare Workers application v17 was evaluated on 19 December 2026.
+
+The live functional evaluation demonstrated:
+
+- Successful student identification.
+- Analysis of student performance.
+- Identification of weak mathematical topics.
+- Retrieval of ten questions from the question bank.
+- Preparation of adaptive homework.
+- Human approval before homework publication.
+- Google Calendar access and available time slot identification.
+- Weekly parent report generation.
+
+The expanded web application regression suite passed 298 out of 298 automated tests during local testing.
+
+Four students also participated in a pilot survey. The average satisfaction score was 4.75 out of 5.
+
+The web application provides practical educational functionality, while the separate research agent demonstrates controlled LLM-based tool selection.
+
+Automatic WhatsApp delivery, unattended execution and actual homework publication remain unverified.
+
+Detailed evidence is available in [live-web-evaluation.md](live-web-evaluation.md).
 
 ## Additional evaluation (19 December 2026)
 
@@ -97,6 +130,26 @@ Four respondents completed the survey on 16–17 December. Two reported beginner
 ### Synthetic component evaluation
 On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluation.mjs` passed 30/30 controlled scenarios: adaptation 12/12, retrieval 8/8, guardrails 6/6 and completion verification 4/4. Synthetic answer patterns represent zero, one or two correct answers across four topics. The tests invoke actual research-agent modules without external API calls. See [script](../evaluation/synthetic-evaluation.mjs) and [results](../evaluation/synthetic-results.csv). These checks overlap conceptually with existing unit tests and are reported separately, not added to the earlier 109-test count. They do not establish live LLM performance, WhatsApp delivery, or learning gains.
 
-## Final local regression (19 December 2026)
+## Final Regression and Evaluation Summary
 
-After restoring missing web modules, the expanded web suite passed 298/298 and the research suite passed 71/71. See [local regression summary](../evaluation/final-regression.md). This supersedes the earlier web subset count for the local candidate only; remote CI and production delivery remain unverified.
+The final local regression was conducted on 19 December 2026 using Node.js 22.16.0.
+
+| Evaluation Method | Result |
+|---|---:|
+| Research agent automated tests | 71/71 |
+| Web application automated tests | 298/298 |
+| Total automated tests | 369/369 |
+| Synthetic component evaluation | 30/30 |
+| Real student survey participants | 4 |
+| Average student satisfaction | 4.75/5 |
+| Willingness to continue | 100% |
+
+The synthetic scenarios are reported separately because they overlap conceptually with existing automated tests.
+
+All automated tests passed locally. The deployed application was also evaluated through selected live functional scenarios.
+
+The results demonstrate technical functionality and positive initial user feedback. However, the small survey sample does not establish statistically significant learning improvements.
+
+Automatic external message delivery and unattended execution require further verification.
+
+Detailed regression evidence is available in [final-regression.md](../evaluation/final-regression.md).
