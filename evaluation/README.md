@@ -10,3 +10,5 @@ The CSV files contain scripted answers for an anonymous demo profile. The live r
 | Does the final plan match the session? | [Responses](adaptive_20261213_081943_955026.csv) and [full run](defense_20261213_081945_449970.json) | Review 129 and exercises 105 and 126 passed replay checks. |
 
 The [eight checks](personalized_evaluation.csv) refer to the [earlier plan](adaptive_20261213_080554_169522_plan.json). They do not score educational quality. The earlier and final moderate runs have identical responses. They are repeated runs of one scenario. The original execution comparison predates the expanded question bank.
+
+[20 December final Colab and real Calendar observations](final-colab-20261220.md): 79 research tests, 298 web tests, 30 separate controlled scenarios.

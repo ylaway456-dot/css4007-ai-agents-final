@@ -6,7 +6,7 @@ I ran live experiments in Google Colab with Node.js 22.23.5 and GPT-4.1 mini. Th
 
 ## Test Cases and Results
 
-The 19 December command `npm test` passed 71 tests; the 20 December local update passed 76 tests with zero failures or skips. The table summarizes selected scenarios. It includes one historical failure and its retest. These rows are not additional tests to add to the suite total.
+The 19 December command `npm test` passed 71 tests; the 20 December local update passed 76 tests with zero failures or skips; the later expansion passed 79 tests in Colab. The table summarizes selected scenarios. It includes one historical failure and its retest. These rows are not additional tests to add to the suite total.
 
 | ID | Requirement | Input | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|
@@ -49,3 +49,6 @@ On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluati
 ## 20 December local update
 
 Five added CLI integration tests check misleading model answers, score-only requests, grounded combined workflow, partial multiple-choice output, missing analysis, and explicit exclusion of practice (some checks share one test). See [tests](../tests/verified_response.test.mjs) and [regression evidence](../evaluation/finalization-2026-12-20.md).
+
+## Diagnostic recovery and final live verification (20 December)
+The [three new tests](../tests/diagnostic_replan.test.mjs) reproduce a premature diagnostic stop, failed recovery, and lack of remaining step budget. The [latest Colab evidence](../evaluation/final-colab-20261220.md) records successful live routing and 79 research / 298 web tests, with controlled scenarios reported separately.

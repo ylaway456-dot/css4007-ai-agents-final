@@ -213,6 +213,8 @@ const history = [{ role: "user", content: request }];
 
 let finalAnswer = "";
 let reminded = false;
+const diagnosticReminders = new Set();
+let nextRequiredTool = null;
 let stopReason = "step_limit";
 
 try {
@@ -227,10 +229,11 @@ try {
       instructions,
       input: history,
       tools,
-      tool_choice: "auto",
+      tool_choice: nextRequiredTool ? { type: "function", name: nextRequiredTool } : "auto",
       parallel_tool_calls: false
     });
 
+    nextRequiredTool = null;
     history.push(...response.output);
 
     const calls = response.output.filter(
@@ -239,6 +242,21 @@ try {
 
     // Model decides to finish
     if (calls.length === 0) {
+      const intent = diagnosticIntent(request);
+      const missing = intent.progress && !state.progress ? "get_student_progress"
+        : intent.results && !state.results ? "get_test_results"
+        : intent.analysis && !state.analysis ? "analyze_mistakes" : null;
+      // Recover only when a recognized request is missing required evidence.
+      // Each prerequisite has at most one forced recovery within existing limits.
+      if (missing && !diagnosticReminders.has(missing) && step < MAX_STEPS &&
+          state.toolCalls < MAX_TOOL_CALLS && state.toolAttempts < MAX_TOOL_ATTEMPTS) {
+        diagnosticReminders.add(missing);
+        nextRequiredTool = missing;
+        console.log("Replan: missing diagnostic tool", missing);
+        history.push({role:"user", content:
+          `The requested verified workflow is incomplete. Call ${missing} before finishing.`});
+        continue;
+      }
       const target = explicitPracticeTopic ?? (state.progress
         ? state.progress.recommendedTopic : state.analysis?.recommendedTopic);
       if (wantsPractice && target && !reminded && step < MAX_STEPS &&

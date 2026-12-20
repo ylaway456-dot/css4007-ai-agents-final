@@ -59,7 +59,7 @@ The [practice module](../src/adaptive_practice.mjs) starts at medium. A score of
 
 ## Evaluation Results and Limitations
 
-On 19 December, all 71 automated tests passed locally, including 61 project tests and 10 instructor examples. On 20 December, five additional response-verification tests passed, increasing the research suite to 76. I used scripted model responses to reproduce failures and separate live calls to observe model decisions. The [evaluation report](evaluation-report.md) records the inputs, expected outcomes and evidence.
+On 19 December, all 71 automated tests passed locally, including 61 project tests and 10 instructor examples. On 20 December, five additional response-verification tests passed, increasing the research suite to 76. Three later diagnostic-recovery tests increased the suite to 79, confirmed in Colab. I used scripted model responses to reproduce failures and separate live calls to observe model decisions. The [evaluation report](evaluation-report.md) records the inputs, expected outcomes and evidence.
 
 The most useful failure occurred when I requested five hard logarithm exercises. The model correctly returned the only two available questions, yet the application marked the task complete. I changed the verifier to count distinct matches against the requested quantity. The same request then returned partial completion.
 
@@ -85,7 +85,7 @@ The agent keeps diagnostic results, analysis, progress, selected questions, call
 
 The main agent defaults to six steps, eight tool calls and twelve attempts. A temporary failure allows two retries within that budget. One bounded reminder can recover a missing practice search. The coach allows two selection attempts. The application rejects unknown tools, malformed arguments and altered question text. It distinguishes completed, partial, failed and unverified practice outcomes.
 
-The registered tools cannot write to Firestore or select arbitrary paths. The local demo saves evidence files automatically. The CLI does not offer external plan-saving actions. The separate web application supports administrative plans and parent reports with explicit confirmation. Live external delivery requires configured credentials and has not been verified in this review.
+The registered tools cannot write to Firestore or select arbitrary paths. The local demo saves evidence files automatically. The CLI does not offer external plan-saving actions. The separate web application supports administrative plans and parent reports with explicit confirmation. Calendar event creation has owner-supplied visual evidence from 20 December; external message delivery remains unverified.
 
 ## Research Paper and Presentation (A)
 
@@ -136,9 +136,9 @@ The 19 December baseline used Node.js 22.16.0. A local archive was updated and i
 
 | Evaluation Method | Result |
 |---|---:|
-| Research agent automated tests | 76/76 |
+| Research agent automated tests | 79/79 |
 | Web application automated tests | 298/298 |
-| Total automated tests | 374/374 |
+| Total automated tests | 377/377 |
 | Synthetic component evaluation | 30/30 |
 | Real student survey participants | 4 |
 | Average student satisfaction | 4.75/5 |
@@ -156,4 +156,8 @@ Detailed regression evidence is available in [final-regression.md](../evaluation
 
 ## Finalization update (20 December 2026)
 
-ChatGPT assisted with a local review and implemented a deterministic response renderer for recognized diagnostic and practice requests. It now uses validated state, exact stored question text and options rather than trusting model-generated factual claims; test fixtures deliberately supply inaccurate model answers. Five new integration tests passed. This improves the recognized workflows but does not establish general semantic accuracy for arbitrary requests. The web code and deployment were not modified. See [updated local evidence](../evaluation/finalization-2026-12-20.md). No new live OpenAI experiment or external delivery was performed during this update. The final submission hash remains to be recorded after the actual GitHub commit.
+ChatGPT assisted with a local review and implemented a deterministic response renderer for recognized diagnostic and practice requests. It now uses validated state, exact stored question text and options rather than trusting model-generated factual claims; test fixtures deliberately supply inaccurate model answers. Five new integration tests passed. This improves the recognized workflows but does not establish general semantic accuracy for arbitrary requests. The web code and deployment were not modified. See [updated local evidence](../evaluation/finalization-2026-12-20.md). No new live OpenAI experiment or external delivery was performed during that initial local update. Later the same day, the owner ran the expanded Colab notebook and supplied screenshots showing matching real Calendar entries. The final submission hash remains to be recorded after the actual GitHub commit.
+
+### Latest owner-operated defense run (20 December)
+
+See [Colab and Calendar evidence](../evaluation/final-colab-20261220.md). The notebook preserves live traces, including a successful diagnostic, synthetic progress comparison, partial retrieval, interactive practice and a direct explanation. The separate web tests passed 298/298 and created sample educational materials. Two proposed lesson events matched the owner’s real Calendar screenshot. This does not establish invitation delivery or validate all production accounts and configurations. The final public notebook defaults to offline mode for reproducibility.

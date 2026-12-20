@@ -44,3 +44,6 @@ The web application's executable code is unchanged. Do not redeploy or overwrite
 - `src/verified_response.mjs`
 - `tests/verified_response.test.mjs`
 - `webapp/README.txt`
+
+## Follow-up on 20 December
+Added bounded diagnostic recovery and three tests (79 research tests), updated the canonical notebook to the owner's successfully executed full 16-stage Colab version with LIVE reset to False, and updated evidence/reporting for the matching real Calendar entries. The original historical evidence remains intact. These are follow-up changes for manual upload; actual GitHub commit and final Week 17 work remain to be recorded. AI assistance is disclosed.

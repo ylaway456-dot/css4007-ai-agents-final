@@ -34,3 +34,12 @@ ChatGPT helped with code, tests, debugging, the walkthrough and the demonstratio
 ## Colab defense order
 
 Open [Timfy_Defense.ipynb](notebooks/Timfy_Defense.ipynb). Numbered stages 1–4 work offline. Stage 5 enables live API calls; 6–8 show tool routing, progress and partial results; 9 shows interactive adaptation; 10 takes an unseen request. Live mode starts disabled. Use the actual API key via Colab Secrets only. Offline runs are not new live evidence.
+
+## Final defense — 10 minutes (course suggested timing)
+- **0–3 minutes: working demo.** Colab stage 6 (actual tool routing) and stage 9 (adaptive practice); then show the deployed assistant's pending lesson plan and matching Google Calendar entries. Use demo data, not identifiable student records. Do not publish new real lessons without teacher approval.
+- **3–5 minutes: architecture.** Explain the CLI cycle: goal → LLM → validated tool → observation → state update → replan/stop → verified response. Explain the separate web runtime: user request → AI-assisted plan → deterministic validation/free-busy → approval → database and Calendar adapter. Show why these are separate implementations.
+- **5–8 minutes: unseen challenge.** Ask for a different diagnostic + practice request, or deliberately request more hard questions than the research bank contains. Inspect actual tool trace, verified outcome and bounded stop. Demonstrate one safety fixture if needed.
+- **8–10 minutes: questions.** Discuss 79 research + 298 web automated tests, 30 separate scenarios, four-person pilot feedback and limitations. The screenshot-based Calendar evidence is not an independent server audit; WhatsApp drafts are manual.
+- **Additional 5–7 minutes:** research paper presentation, ToolRobustBench. Explain the paper's problem, method, a figure/experiment, result and connection to the agent's own failure/recovery. Do not claim the benchmark was reproduced.
+
+For stage 10 use a new goal that requires tools, for example: "Проанализируй пробник и подбери 2 задания по степеням, если тема нуждается в повторении." Live model behavior varies; do not pre-claim success. The saved 20 December run is linked in [the evidence summary](evaluation/final-colab-20261220.md).

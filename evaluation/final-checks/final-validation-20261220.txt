@@ -1,0 +1,6 @@
+
+> validate
+> node scripts/validate.mjs
+
+Checks assess report completeness only; active weeks and grades require instructor verification.
+Complete (instructor review still required).

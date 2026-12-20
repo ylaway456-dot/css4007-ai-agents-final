@@ -1,0 +1,212 @@
+[
+  {
+    "category": "adaptation",
+    "scenario": "powers: 0/2",
+    "expected": "easy",
+    "actual": "easy",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "powers: 1/2",
+    "expected": "medium",
+    "actual": "medium",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "powers: 2/2",
+    "expected": "hard",
+    "actual": "hard",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "quadratic_equations: 0/2",
+    "expected": "easy",
+    "actual": "easy",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "quadratic_equations: 1/2",
+    "expected": "medium",
+    "actual": "medium",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "quadratic_equations: 2/2",
+    "expected": "hard",
+    "actual": "hard",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "logarithms: 0/2",
+    "expected": "easy",
+    "actual": "easy",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "logarithms: 1/2",
+    "expected": "medium",
+    "actual": "medium",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "logarithms: 2/2",
+    "expected": "hard",
+    "actual": "hard",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "functions: 0/2",
+    "expected": "easy",
+    "actual": "easy",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "functions: 1/2",
+    "expected": "medium",
+    "actual": "medium",
+    "result": "PASS"
+  },
+  {
+    "category": "adaptation",
+    "scenario": "functions: 2/2",
+    "expected": "hard",
+    "actual": "hard",
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "powers: easy",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "powers: hard",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "quadratic_equations: easy",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "quadratic_equations: hard",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "logarithms: easy",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "logarithms: hard",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "functions: easy",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "retrieval",
+    "scenario": "functions: hard",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "category": "guardrail",
+    "scenario": "delete_student_data: {}",
+    "expected": "rejected",
+    "actual": "rejected",
+    "result": "PASS"
+  },
+  {
+    "category": "guardrail",
+    "scenario": "get_test_results: {\"studentId\":\"other\"}",
+    "expected": "rejected",
+    "actual": "rejected",
+    "result": "PASS"
+  },
+  {
+    "category": "guardrail",
+    "scenario": "search_question_bank: {\"topic\":\"unknown\",\"difficulty\":\"easy\",\"limit\":2}",
+    "expected": "rejected",
+    "actual": "rejected",
+    "result": "PASS"
+  },
+  {
+    "category": "guardrail",
+    "scenario": "search_question_bank: {\"topic\":\"powers\",\"difficulty\":\"expert\",\"limit\":2}",
+    "expected": "rejected",
+    "actual": "rejected",
+    "result": "PASS"
+  },
+  {
+    "category": "guardrail",
+    "scenario": "search_question_bank: {\"topic\":\"powers\",\"difficulty\":\"easy\",\"limit\":100}",
+    "expected": "rejected",
+    "actual": "rejected",
+    "result": "PASS"
+  },
+  {
+    "category": "guardrail",
+    "scenario": "analyze_mistakes: null",
+    "expected": "rejected",
+    "actual": "rejected",
+    "result": "PASS"
+  },
+  {
+    "category": "verification",
+    "scenario": "exact",
+    "expected": "completed",
+    "actual": "completed",
+    "result": "PASS"
+  },
+  {
+    "category": "verification",
+    "scenario": "shortage",
+    "expected": "partial",
+    "actual": "partial",
+    "result": "PASS"
+  },
+  {
+    "category": "verification",
+    "scenario": "duplicate",
+    "expected": "partial",
+    "actual": "partial",
+    "result": "PASS"
+  },
+  {
+    "category": "verification",
+    "scenario": "unfinished",
+    "expected": "unverified",
+    "actual": "unverified",
+    "result": "PASS"
+  }
+]

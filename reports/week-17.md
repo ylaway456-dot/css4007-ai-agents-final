@@ -101,4 +101,7 @@ No future submission or defense outcome is claimed.
 
 ## Pre-defense update (20 December, before Week 17)
 
-A local review assisted by ChatGPT repaired notebook links, aligned documentation and added five response-verification tests. The updated archive passed 76 research and 298 web tests, plus 30 separate synthetic scenarios. See [local verification](../evaluation/finalization-2026-12-20.md). These changes have not yet been committed, and the new live API run remains to be performed.
+A local review assisted by ChatGPT repaired notebook links, aligned documentation and added five response-verification tests. The updated archive passed 76 research and 298 web tests, plus 30 separate synthetic scenarios. See [local verification](../evaluation/finalization-2026-12-20.md). The earlier update was followed by a successful owner-operated live Colab run on 20 December; see the additional pre-defense evidence below. The latest follow-up upload remains pending.
+
+## Additional pre-defense evidence (20 December, still Week 16)
+Owner-operated Colab run: 79 research tests, 298 web tests, and 30 separate synthetic scenarios passed. The live CLI diagnostic, progress comparison, partial retrieval, adaptive practice and direct explanation completed as designed. The owner also supplied a pending lesson plan and Google Calendar screenshot with two matching real events. See [evidence](../evaluation/final-colab-20261220.md). This is pre-Week-17 work, not evidence of activity on 21–22 December. Update this draft with actual final-week work and real commit hashes only after it occurs.
