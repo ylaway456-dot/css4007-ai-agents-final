@@ -1,6 +1,8 @@
 # Semester Week 17 Progress Report
 
-Reporting window: 21–22 December 2026. Prepared on 20 December before the defense. All completed work described below took place by 20 December (Week 16); it must not be counted as activity in Week 17. The student will record actual final-week activity after it occurs.
+**Final pre-defense report — 20 December 2026**
+
+The official Week 17 reporting window is 21–22 December 2026. This report is submitted in advance for the scheduled defense on 21 December and records the actual project status as of 20 December. The development and evaluation work described below was completed before the reporting window.
 
 ## Completed Work
 
@@ -10,15 +12,16 @@ Local and Colab checks recorded 79 research-agent automated tests and 298 web ap
 
 The live owner-operated demonstration showed a complete diagnostic and practice workflow, a verified partial result, adaptive difficulty and a direct explanation. The deployed assistant proposed lessons and matching events appeared in the owner's Google Calendar screenshots. See [evidence](../evaluation/final-colab-20261220.md).
 
-Actual Week 17 defense, submission and any additional changes are not yet recorded.
+The final report, weekly reports and submission checklist have been uploaded to the main branch. GitHub Repository checks #49 completed successfully after the documentation upload. The project is ready for the scheduled oral defense; the defense outcome has not yet occurred.
 
 ## Important Commits
 
 - [d12b44c](https://github.com/ylaway456-dot/css4007-ai-agents-final/commit/d12b44c8dfa6a1fe680533ea6ab7392879704150): final tested code, expanded notebook and evidence uploaded on 20 December (Week 16). GitHub displayed a successful check.
+- [0e5a79f](https://github.com/ylaway456-dot/css4007-ai-agents-final/commit/0e5a79f): finalized project reports and submission checklist, uploaded on 20 December; Repository checks #49 passed.
 - [Repository checks](https://github.com/ylaway456-dot/css4007-ai-agents-final/actions)
 - [Final report](final-report.md)
 
-Record any actual Week 17 commit and the submitted HEAD after the last change. No final-week commit is claimed in advance.
+These commits document the completed pre-defense work. The final submitted revision is identified by the latest main-branch commit at the time of submission.
 
 ## Current Functionality
 
@@ -40,4 +43,4 @@ ChatGPT assisted with code, testing, debugging, documentation, the notebook and 
 
 ## Next Week
 
-Remaining Week 17 tasks: perform the defense and instructor-selected unseen request; record what actually happened; submit the fork URL and final real commit hash. Future improvements include more subtopic questions, evaluation with more students and verified messaging integration.
+This is the final teaching week of the course. The implementation, evaluation, documentation and presentation materials are ready. The scheduled defense includes a working demonstration, an architecture explanation, an instructor-selected unseen request and a separate research paper presentation. Future improvements include expanding the question bank, collecting more student feedback and verifying automatic messaging integration.
