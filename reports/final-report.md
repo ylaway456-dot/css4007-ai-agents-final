@@ -3,13 +3,13 @@
 **Timfy AI · Adaptive practice for UNT mathematics**  
 CSS 4007 · Artificial Intelligence · Individual project
 
-## Fork URL and Final Commit Hash
+## Fork URL and Evaluated Code Revision
 
 - [Student fork](https://github.com/ylaway456-dot/css4007-ai-agents-final)
-- [Evaluated implementation](https://github.com/ylaway456-dot/css4007-ai-agents-final/commit/c3561d590da031bfcdcf2584dc6e033f84540f7f) — `c3561d590da031bfcdcf2584dc6e033f84540f7f`
-- [Successful repository checks](https://github.com/ylaway456-dot/css4007-ai-agents-final/actions/runs/49087152673)
+- [Evaluated implementation](https://github.com/ylaway456-dot/css4007-ai-agents-final/commit/d12b44c8dfa6a1fe680533ea6ab7392879704150) — `d12b44c8dfa6a1fe680533ea6ab7392879704150`
+- [Repository checks](https://github.com/ylaway456-dot/css4007-ai-agents-final/actions): the latest main commit displayed a successful check on 20 December 2026.
 
-The hash above identifies the implementation evaluated on 13 December 2026. The final submission hash will accompany the fork URL after the remaining documentation is committed.
+This revision contains the final tested source and notebook. If documentation is committed after this revision, the final submission hash is the new HEAD of the main branch. It must be copied from GitHub after the last actual commit and submitted with the fork URL. The hash in this report identifies the evaluated code, not a future documentation commit.
 
 ## Demonstrated Level and Functionality
 
@@ -95,7 +95,7 @@ The [research paper presentation](../presentations/ToolRobustBench.pptx) explain
 
 ## AI Assistance Disclosure
 
-I used ChatGPT to help develop JavaScript and Python modules, draft practice questions, design tests, debug completion checks, prepare visualizations and edit the documentation. I ran the experiments in Colab, entered the simulated answers and reviewed the resulting traces. ChatGPT also helped replay the saved sessions and check the submitted files against the repository.
+I used ChatGPT to help develop JavaScript and Python modules, draft practice questions, design tests, debug completion checks, prepare visualizations and edit the documentation. I ran the experiments in Colab, entered the simulated answers and reviewed the resulting traces. ChatGPT also helped replay the saved sessions, check the submitted files against the repository, and prepare the final project presentation and defense notes.
 
 ## Deployed Web Application Evaluation
 
@@ -156,8 +156,27 @@ Detailed regression evidence is available in [final-regression.md](../evaluation
 
 ## Finalization update (20 December 2026)
 
-ChatGPT assisted with a local review and implemented a deterministic response renderer for recognized diagnostic and practice requests. It now uses validated state, exact stored question text and options rather than trusting model-generated factual claims; test fixtures deliberately supply inaccurate model answers. Five new integration tests passed. This improves the recognized workflows but does not establish general semantic accuracy for arbitrary requests. The web code and deployment were not modified. See [updated local evidence](../evaluation/finalization-2026-12-20.md). No new live OpenAI experiment or external delivery was performed during that initial local update. Later the same day, the owner ran the expanded Colab notebook and supplied screenshots showing matching real Calendar entries. The final submission hash remains to be recorded after the actual GitHub commit.
+ChatGPT assisted with a local review and implemented a deterministic response renderer for recognized diagnostic and practice requests. It now uses validated state, exact stored question text and options rather than trusting model-generated factual claims; test fixtures deliberately supply inaccurate model answers. Five new integration tests passed. This improves the recognized workflows but does not establish general semantic accuracy for arbitrary requests. The web code and deployment were not modified. See [updated local evidence](../evaluation/finalization-2026-12-20.md). No new live OpenAI experiment or external delivery was performed during that initial local update. Later the same day, the owner ran the expanded Colab notebook and supplied screenshots showing matching real Calendar entries. The final tested implementation was uploaded in commit `d12b44c8dfa6a1fe680533ea6ab7392879704150`; the final submission hash is the HEAD after any subsequent documentation-only changes.
 
 ### Latest owner-operated defense run (20 December)
 
 See [Colab and Calendar evidence](../evaluation/final-colab-20261220.md). The notebook preserves live traces, including a successful diagnostic, synthetic progress comparison, partial retrieval, interactive practice and a direct explanation. The separate web tests passed 298/298 and created sample educational materials. Two proposed lesson events matched the owner’s real Calendar screenshot. This does not establish invitation delivery or validate all production accounts and configurations. The final public notebook defaults to offline mode for reproducibility.
+
+
+## A-level Acceptance Evidence
+
+| Required capability | Implementation and evidence |
+|---|---|
+| Real LLM, prompts, validated user input and outputs | GPT-4.1 mini, [model adapter](../src/model-client.mjs), [agent](../src/timfy_agent.mjs), [response verifier](../src/verified_response.mjs) |
+| At least three meaningful tools with model-driven selection | Four registered research tools; [live trace](../evaluation/normal_execution.txt) |
+| Multi-step execution and decisions using observations | Diagnostic, error analysis and practice retrieval; [latest run](../evaluation/final-colab-20261220.md) |
+| Explicit execution state and trace | Stored results, analysis, progress, selected question IDs, counters and stop reason in the agent; [recorded session](../evaluation/defense_20261213_081945_449970.json) |
+| Planning, replanning and adaptation | [Recovery tests](../tests/replan.test.mjs), [diagnostic recovery](../tests/diagnostic_replan.test.mjs), [adaptive practice](../src/adaptive_practice.mjs) |
+| Error handling and safe stopping | Retry limit, step/call/attempt budgets and verified completion status; [safety tests](../tests/agent_safety.test.mjs) |
+| Permission boundaries and human approval where applicable | Research tools read only; consequential web actions require teacher confirmation and validation; [web approval tests](../webapp/approval.test.mjs) |
+| At least twelve test cases and four required guardrail scenarios | 79 research tests and 298 web tests passed; [evaluation report](evaluation-report.md) |
+| Complete autonomous workflow and working demonstration | [Defense notebook](../notebooks/Timfy_Defense.ipynb), [live evidence](../evaluation/final-colab-20261220.md), and [walkthrough](../DEFENSE.md) |
+| Recent scientific paper link and presentation | [Selection](paper-selection.md), [presentation](../presentations/ToolRobustBench.pptx) |
+| AI assistance disclosure | Section above |
+
+The A-level assessment remains the instructor's decision. The final oral defense and the instructor-selected unseen request are not claimed as completed before they occur.

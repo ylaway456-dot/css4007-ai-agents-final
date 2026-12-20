@@ -1,20 +1,20 @@
-# Final submission checklist (20 December 2026)
+# Final submission checklist — 20 December 2026
 
-The course deadline is 22 December 2026 at 23:59 UTC+5. The 20 December Colab run passed 79 research and 298 web tests; 30 controlled scenarios separately. See [evidence](evaluation/final-colab-20261220.md).
+Course deadline: 22 December 2026 at 23:59 (UTC+5). The defense is a separate activity. The student must explain and demonstrate the implementation.
 
-- [x] Source code and setup instructions.
+- [x] Source, setup instructions and reproducible Colab notebook.
 - [x] Four research tools, explicit state, multi-step trace, recovery, limits and guardrails.
-- [x] Required four guardrail tests; at least twelve tests overall.
-- [x] Final Colab notebook with observed live outputs, default LIVE disabled for public sharing.
-- [x] Separate web integration test evidence and owner-supplied real Calendar observation.
-- [x] Reports for Weeks 10–16; Week 17 draft exists.
-- [x] Paper selection, link and supplied paper presentation in repository.
+- [x] Four mandatory guardrail scenarios; at least twelve tests overall.
+- [x] 79 research and 298 web automated tests, all passed; 30 separate controlled scenarios.
+- [x] Live research-agent evidence and separate web/Calendar evidence.
+- [x] Reports for Weeks 10–16 and Week 17 prepared before its reporting window.
+- [x] Research paper selection, link and presentation.
+- [x] Final project presentation prepared in the Narxoz template.
 - [x] AI coding assistant disclosure.
-- [ ] Upload these reviewed updates to the existing fork; verify GitHub Actions.
-- [ ] Perform an actual unseen tool-using request and rehearse 10-minute project demonstration.
-- [ ] Rehearse 5–7-minute paper explanation.
-- [ ] On 21–22 December finalize Week 17 with actual work, then record the final real commit hash.
-- [ ] Submit repository fork link and final commit hash through the instructor's required channel.
-- [ ] If demonstrating production, use synthetic/test data; verify actual student dashboard only with authorization, never send a real parent message solely for testing.
+- [x] Final tested revision uploaded: [d12b44c](https://github.com/ylaway456-dot/css4007-ai-agents-final/commit/d12b44c8dfa6a1fe680533ea6ab7392879704150). Successful repository check observed on 20 December.
+- [ ] Upload final documentation updates, confirm checks, copy the new HEAD if it changes.
+- [ ] Demonstrate the working project, architecture and instructor-selected unseen test.
+- [ ] Explain the research paper in the additional 5–7 minutes.
+- [ ] Record actual Week 17 activity after it occurs and submit the fork URL and final real commit hash through the instructor's required channel.
 
-The instructor decides A-level eligibility and the meaningful-active-week coefficient. Do not fabricate weekly progress or commit dates. This update does not redeploy production.
+Week 17 runs 21–22 December. Do not fabricate activity or a result from the future. Use anonymous demo or test data. The latest documentation changes do not alter the tested implementation or redeploy the site.
