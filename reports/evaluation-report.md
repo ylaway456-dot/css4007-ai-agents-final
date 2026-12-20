@@ -6,7 +6,7 @@ I ran live experiments in Google Colab with Node.js 22.23.5 and GPT-4.1 mini. Th
 
 ## Test Cases and Results
 
-The local command `npm test` passed 71 tests with zero failures or skips. The table summarizes selected scenarios. It includes one historical failure and its retest. These rows are not additional tests to add to the suite total.
+The 19 December command `npm test` passed 71 tests; the 20 December local update passed 76 tests with zero failures or skips. The table summarizes selected scenarios. It includes one historical failure and its retest. These rows are not additional tests to add to the suite total.
 
 | ID | Requirement | Input | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|
@@ -44,4 +44,8 @@ The recorded sessions use simulated answers and a small bank. Two moderate sessi
 Four respondents completed the survey on 16–17 December. Two reported beginner level, one intermediate and one advanced. Overall satisfaction averaged 4.75/5. All four expressed willingness to continue (three Yes, one Probably yes). No respondent reported technical problems in the closed question, but one free-text response noted that the assistant sometimes misunderstands requests. Practice usefulness averaged 5/5 among three valid ratings; one respondent did not rate it. The [aggregate survey results](../evaluation/pilot-survey-summary.csv) exclude personal information. These self-reported perceptions are not objective accuracy or learning-gain measurements. The small convenience sample and possible response bias limit generalization.
 
 ### Synthetic component evaluation
-On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluation.mjs` passed 30/30 controlled scenarios: adaptation 12/12, retrieval 8/8, guardrails 6/6 and completion verification 4/4. Synthetic answer patterns represent zero, one or two correct answers across four topics. The tests invoke actual research-agent modules without external API calls. See [script](../evaluation/synthetic-evaluation.mjs) and [results](../evaluation/synthetic-results.csv). These checks overlap conceptually with existing unit tests and are reported separately, not added to the earlier 109-test count. They do not establish live LLM performance, WhatsApp delivery, or learning gains.
+On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluation.mjs` passed 30/30 controlled scenarios: adaptation 12/12, retrieval 8/8, guardrails 6/6 and completion verification 4/4. Synthetic answer patterns represent zero, one or two correct answers across four topics. The tests invoke actual research-agent modules without external API calls. See [script](../evaluation/synthetic-evaluation.mjs) and [results](../evaluation/synthetic-results.csv). These checks overlap conceptually with existing unit tests and are reported separately, not added to the automated test count. They do not establish live LLM performance, WhatsApp delivery, or learning gains.
+
+## 20 December local update
+
+Five added CLI integration tests check misleading model answers, score-only requests, grounded combined workflow, partial multiple-choice output, missing analysis, and explicit exclusion of practice (some checks share one test). See [tests](../tests/verified_response.test.mjs) and [regression evidence](../evaluation/finalization-2026-12-20.md).

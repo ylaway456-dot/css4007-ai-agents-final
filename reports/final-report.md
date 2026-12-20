@@ -33,7 +33,7 @@ The defense demonstration includes adaptive practice, multi-step tool execution 
 
 ## Setup and Execution
 
-The [Colab notebook](../notebooks/Timfy_Defense.ipynb) includes a project snapshot. Cell 1 runs the tests. Cell 2 replays saved evidence. For live use, grant access to the Colab secret `OPENAI_API_KEY`, then enable `LIVE` and `INTERACTIVE` in cell 3. The live mode calls GPT-4.1 mini through the OpenAI Responses API.
+The [Colab notebook](../notebooks/Timfy_Defense.ipynb) includes a project snapshot. Numbered stages 1–4 run tests, replay saved evidence, test guardrails and run synthetic scenarios. For live use, grant access to the Colab secret `OPENAI_API_KEY`, enable `LIVE` in stage 5, and enable `INTERACTIVE` in stage 9. The live mode calls GPT-4.1 mini through the OpenAI Responses API.
 
 For a local run, use Node.js 22 or later, npm and Python 3.10 or later from the repository root.
 
@@ -59,7 +59,7 @@ The [practice module](../src/adaptive_practice.mjs) starts at medium. A score of
 
 ## Evaluation Results and Limitations
 
-All 71 automated tests passed locally, including 61 project tests and 10 instructor examples. I used scripted model responses to reproduce failures and separate live calls to observe model decisions. The [evaluation report](evaluation-report.md) records the inputs, expected outcomes and evidence.
+On 19 December, all 71 automated tests passed locally, including 61 project tests and 10 instructor examples. On 20 December, five additional response-verification tests passed, increasing the research suite to 76. I used scripted model responses to reproduce failures and separate live calls to observe model decisions. The [evaluation report](evaluation-report.md) records the inputs, expected outcomes and evidence.
 
 The most useful failure occurred when I requested five hard logarithm exercises. The model correctly returned the only two available questions, yet the application marked the task complete. I changed the verifier to count distinct matches against the requested quantity. The same request then returned partial completion.
 
@@ -91,7 +91,7 @@ The registered tools cannot write to Firestore or select arbitrary paths. The lo
 
 I selected [ToolRobustBench: Stage-Wise Perturbation Evaluation and Failure Diagnosis for Tool-Calling Agents](https://arxiv.org/abs/2608.23635) by YiShan Zheng, Yuan Wu and Yi Chang, first released on 23 August 2026. The paper separates failures at different stages of tool use. My five-question experiment illustrates why this distinction matters. The tool choice and retrieval were correct, but the final completion check was wrong.
 
-For the presentation, I plan to explain how the authors isolate failure stages and compare this approach with my own small set of tests. I did not reproduce their benchmark.
+The [research paper presentation](../presentations/ToolRobustBench.pptx) explains how the authors isolate failure stages and compares this approach with my own small set of tests. I did not reproduce their benchmark.
 
 ## AI Assistance Disclosure
 
@@ -128,17 +128,17 @@ Detailed evidence is available in [live-web-evaluation.md](live-web-evaluation.m
 Four respondents completed the survey on 16–17 December. Two reported beginner level, one intermediate and one advanced. Overall satisfaction averaged 4.75/5. All four expressed willingness to continue (three Yes, one Probably yes). No respondent reported technical problems in the closed question, but one free-text response noted that the assistant sometimes misunderstands requests. Practice usefulness averaged 5/5 among three valid ratings; one respondent did not rate it. The [aggregate survey results](../evaluation/pilot-survey-summary.csv) exclude personal information. These self-reported perceptions are not objective accuracy or learning-gain measurements. The small convenience sample and possible response bias limit generalization.
 
 ### Synthetic component evaluation
-On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluation.mjs` passed 30/30 controlled scenarios: adaptation 12/12, retrieval 8/8, guardrails 6/6 and completion verification 4/4. Synthetic answer patterns represent zero, one or two correct answers across four topics. The tests invoke actual research-agent modules without external API calls. See [script](../evaluation/synthetic-evaluation.mjs) and [results](../evaluation/synthetic-results.csv). These checks overlap conceptually with existing unit tests and are reported separately, not added to the earlier 109-test count. They do not establish live LLM performance, WhatsApp delivery, or learning gains.
+On Node.js 22.16.0, the reproducible command `node evaluation/synthetic-evaluation.mjs` passed 30/30 controlled scenarios: adaptation 12/12, retrieval 8/8, guardrails 6/6 and completion verification 4/4. Synthetic answer patterns represent zero, one or two correct answers across four topics. The tests invoke actual research-agent modules without external API calls. See [script](../evaluation/synthetic-evaluation.mjs) and [results](../evaluation/synthetic-results.csv). These checks overlap conceptually with existing unit tests and are reported separately, not added to the automated test count. They do not establish live LLM performance, WhatsApp delivery, or learning gains.
 
 ## Final Regression and Evaluation Summary
 
-The final local regression was conducted on 19 December 2026 using Node.js 22.16.0.
+The 19 December baseline used Node.js 22.16.0. A local archive was updated and independently retested on 20 December using Node.js 24.24.0.
 
 | Evaluation Method | Result |
 |---|---:|
-| Research agent automated tests | 71/71 |
+| Research agent automated tests | 76/76 |
 | Web application automated tests | 298/298 |
-| Total automated tests | 369/369 |
+| Total automated tests | 374/374 |
 | Synthetic component evaluation | 30/30 |
 | Real student survey participants | 4 |
 | Average student satisfaction | 4.75/5 |
@@ -153,3 +153,7 @@ The results demonstrate technical functionality and positive initial user feedba
 Automatic external message delivery and unattended execution require further verification.
 
 Detailed regression evidence is available in [final-regression.md](../evaluation/final-regression.md).
+
+## Finalization update (20 December 2026)
+
+ChatGPT assisted with a local review and implemented a deterministic response renderer for recognized diagnostic and practice requests. It now uses validated state, exact stored question text and options rather than trusting model-generated factual claims; test fixtures deliberately supply inaccurate model answers. Five new integration tests passed. This improves the recognized workflows but does not establish general semantic accuracy for arbitrary requests. The web code and deployment were not modified. See [updated local evidence](../evaluation/finalization-2026-12-20.md). No new live OpenAI experiment or external delivery was performed during this update. The final submission hash remains to be recorded after the actual GitHub commit.

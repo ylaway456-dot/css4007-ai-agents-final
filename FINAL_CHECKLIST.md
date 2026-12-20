@@ -1,9 +1,15 @@
 # Final submission checklist
 
-Local verification: Node 22.16.0, 71 research tests and 298 web tests passed.
+Latest local verification (20 December 2026): Node 24.24.0, 76 research tests and 298 web tests passed; 30 separate controlled scenarios passed. See [new evidence](evaluation/finalization-2026-12-20.md). Historical 19 December evidence remains in place.
 
-1. Review reports/live-web-evaluation.md, reports/week-16.md, week-17.md and final-report.md. Add actual pilot survey evidence if available; do not invent results.
-2. Copy this repository into the existing Git clone, preserving .git. Review git diff, commit and push. Record the actual final implementation hash in the submission form.
-3. Deploy from webapp using DEPLOY.cmd on the existing Cloudflare account. Do not replace production secrets. Follow WHATSAPP_API_SETUP.txt if using Meta API.
-4. Verify student login, diagnostic submission, adaptive practice and administrator plan preview. Verify parent reports with an authorized test recipient only. Do not send to real parents for testing.
-5. Rehearse DEFENSE.md and explain the selected paper using the actual paper. The CLI and web app are separate implementations.
+- [x] Repair the defense notebook path and align its bundled code with the research agent.
+- [x] Update setup, README, defense instructions and test counts.
+- [x] Re-run offline tests, replay and Week 10–17 document validation.
+- [ ] In Colab, enable stage 5 and repeat stages 6–10 with real OpenAI credentials; save the resulting observed traces.
+- [ ] Review the research paper presentation and rehearse the 5–7 minute explanation.
+- [ ] Prepare the project defense and test an unseen request.
+- [ ] Use the existing Git clone, preserve its .git and commit only genuine reviewed changes. Include the paper presentation. Do not replace the fork with a new repository.
+- [ ] Finalize the Week 17 report after actual work on 21–22 December; inspect GitHub Actions and record the actual final commit hash in the submission form.
+- [ ] Check the production student login, diagnostic submission, adaptive practice and admin plan preview with a dedicated test account. External actions require authorization. Do not send real parent messages for testing.
+
+The production deployment and its private secrets have not been changed. No redeployment is required for the research-agent-only fixes.

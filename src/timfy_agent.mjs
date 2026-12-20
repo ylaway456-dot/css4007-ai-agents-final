@@ -1,5 +1,6 @@
-import { practiceRequest, evaluatePractice, renderPractice } from "./practice_outcome.mjs";
+import { practiceRequest, evaluatePractice } from "./practice_outcome.mjs";
 import { validateToolCall } from "./guardrails.mjs";
+import { diagnosticIntent, renderVerifiedResponse } from "./verified_response.mjs";
 
 import OpenAI from "openai";
 import { runToolWithRetry } from "./retry_tool.mjs";
@@ -28,7 +29,8 @@ const MAX_TOOL_CALLS = 8;
 const MAX_TOOL_ATTEMPTS = 12;
 
 
-const wantsPractice = /подбер|задан|практик|тренир|practice/i.test(request) || Boolean(practiceRequest(request).count);
+const excludesPractice = /без\s+(?:задани|упражн|практик)|не\s+(?:подбирай|давай)\s+(?:задани|упражн)|without\s+(?:practice|exercises)/i.test(request);
+const wantsPractice = !excludesPractice && (/подбер|задан|практик|тренир|practice/i.test(request) || Boolean(practiceRequest(request).count));
 const explicitPracticeTopic = wantsPractice
   ? [
       ["logarithms", /логарифм|logarithm/i],
@@ -220,7 +222,8 @@ try {
     console.log("\nAgent step:", step);
 
     const response = await client.responses.create({
-      model: "gpt-4.1-mini",
+      model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+      store: false,
       instructions,
       input: history,
       tools,
@@ -289,7 +292,8 @@ try {
           arguments: args,
           status: retry.success ? "success" : "error",
           attempts: retry.attempts,
-          retryTrace: retry.trace
+          retryTrace: retry.trace,
+          outcome: result
         });
 
       } catch (error) {
@@ -324,28 +328,30 @@ try {
   }
 
   // Check that the requested workflow really completed
-  const needsProgress = /прогресс|сравн|улучш|динамик|изменил|progress|compar|improv/i.test(request);
-  const needsAnalysis = !needsProgress && /пробник|ошибк|результат|проанализ/i.test(request);
+  const intent = diagnosticIntent(request);
+  const {progress: needsProgress, analysis: needsAnalysis, results: needsResults} = intent;
   const finished = stopReason === "model_finished" && Boolean(finalAnswer.trim());
   const prerequisites = (!needsProgress || Boolean(state.progress)) &&
-    (!needsAnalysis || Boolean(state.analysis));
+    (!needsAnalysis || Boolean(state.analysis)) &&
+    (!needsResults || Boolean(state.results));
   const recommendation = needsProgress ? state.progress?.recommendedTopic : state.analysis?.recommendedTopic;
   const noWeakTopic = needsProgress && !explicitPracticeTopic &&
     recommendation === null && /слаб\S* тем|weak topic/i.test(request) &&
     !practiceRequest(request).count;
   let status = finished && prerequisites ? "completed" : "unverified";
+  let outcome = null;
   if (wantsPractice && !noWeakTopic) {
-    const outcome = evaluatePractice({
+    outcome = evaluatePractice({
       request, topic: explicitPracticeTopic ?? recommendation,
       rows: state.practice, finished, prerequisites,
       failed: state.trace.some(t => t.status === "error")
     });
     status = outcome.status;
-    if (outcome.count && finished && !needsProgress && !needsAnalysis && !/вариант|options|multiple choice/i.test(request)) {
-      finalAnswer = renderPractice(outcome);
-    }
     console.log("Requested questions:", outcome.count ?? "unspecified");
     console.log("Matching questions:", outcome.selected.length);
+  }
+  if (intent.results || intent.progress || outcome) {
+    finalAnswer = renderVerifiedResponse({request,state,outcome,status,intent});
   }
   const completed = status === "completed";
   console.log("Task status:", status);

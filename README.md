@@ -4,11 +4,11 @@
 
 Timfy helps Grade 11 students in Kazakhstan decide what to practise after a mathematics test. It scores a diagnostic, identifies weak topics, adjusts exercise difficulty and offers a worked example from the student's mistakes. Students interact in Russian.
 
-[Defense notebook](notebooks/Timfy_Defense.ipynb) · [Walkthrough](DEFENSE.md) · [Recorded run](evaluation/defense_20261213_081945_449970.json) · [Course instructions](COURSE.md)
+[Defense notebook](notebooks/Timfy_Defense.ipynb) · [Walkthrough](DEFENSE.md) · [Recorded run](evaluation/defense_20261213_081945_449970.json) · [Course instructions](COURSE.md) · [Research paper presentation](presentations/ToolRobustBench.pptx)
 
 ## Try it
 
-**Google Colab.** Download the [notebook](notebooks/Timfy_Defense.ipynb) and open it in Colab. The first cell extracts a bundled code snapshot into a temporary directory. The second replays the recorded experiments. For a live demonstration, grant the notebook access to the Colab secret `OPENAI_API_KEY` and enable `LIVE` in cell 3. Enable `INTERACTIVE` to answer four questions. Live calls may incur charges. The snapshot stays fixed when repository files change.
+**Google Colab.** Download the [notebook](notebooks/Timfy_Defense.ipynb) and open it in Colab. Run numbered stages 1–4 for offline tests, replay, guardrail challenges and synthetic evaluation. For live use, grant the notebook access to the Colab secret `OPENAI_API_KEY` and enable `LIVE` in stage 5. Stages 6–8 demonstrate autonomous routing, progress comparison and partial completion. Enable `INTERACTIVE` in stage 9 to answer four practice questions; stage 10 accepts an unseen request. Live calls may incur charges. The snapshot stays fixed when repository files change.
 
 **Local setup.** Run these commands in the repository root with Node.js 22+, npm and Python 3.10+. The first two commands work without an API key.
 
@@ -39,7 +39,7 @@ Inspect the [four responses](evaluation/adaptive_20261213_081943_955026.csv) and
 
 ## How decisions are made
 
-The [main agent](src/timfy_agent.mjs) uses GPT-4.1 mini with automatic tool selection. It records tool calls, arguments, outcomes, retries and stopping reasons. The [diagnostic bank](src/question_bank.mjs) has eight questions. The [practice bank](src/practice_bank.mjs) contains 40 exercises across powers, quadratic equations, logarithms and functions.
+The [main agent](src/timfy_agent.mjs) uses GPT-4.1 mini by default with automatic tool selection. Set `OPENAI_MODEL` to override the model. The [verified response renderer](src/verified_response.mjs) presents stored scores, topic statistics and retrieved questions for recognized diagnostic/practice requests rather than trusting model-generated values. It records tool calls, arguments, outcomes, retries and stopping reasons. The [diagnostic bank](src/question_bank.mjs) has eight questions. The [practice bank](src/practice_bank.mjs) contains 40 exercises across powers, quadratic equations, logarithms and functions.
 
 | Tool | Role |
 |---|---|
@@ -58,7 +58,7 @@ The [practice module](src/adaptive_practice.mjs) starts at medium and changes th
 - [Permissions](src/guardrails.mjs) and [output checks](src/verify_practice_output.mjs) run in code. The model cannot choose file paths, write to Firestore or change the question bank. The local demo saves a CSV and JSON under `evaluation/`.
 - [Safety tests](tests/agent_safety.test.mjs) cover injected question text, repeated failure, an unauthorized action and the step limit. A [recovery test](tests/replan.test.mjs) covers an early finish after comparing attempts.
 - When five hard logarithm exercises were requested, only two were available. Compare the [original trace](evaluation/insufficient_data.txt) with the [corrected trace](evaluation/insufficient_data_after.txt). A partial result intentionally returns exit code 1.
-- The local suite passed 71 tests, including 10 instructor examples. Automated model simulations run separately from the recorded OpenAI calls. See the [evidence guide](evaluation/README.md).
+- The 19 December suite passed 71 tests. The 20 December local regression passed 76 tests, including 10 instructor examples and five new response-verification tests. Automated model simulations run separately from the recorded OpenAI calls. See the [evidence guide](evaluation/README.md).
 
 ## Scope and limitations
 
@@ -68,4 +68,4 @@ ChatGPT assisted with implementation, exercises, automated tests, debugging, ana
 
 ## Deployed application (v17)
 
-The separate Cloudflare implementation is in [webapp](webapp/). See [live evaluation](reports/live-web-evaluation.md) and [submission checklist](FINAL_CHECKLIST.md). Run `cd webapp` then `node --test *.test.mjs` for its 38 regression tests. The research suite has 71 tests.
+The separate Cloudflare implementation is in [webapp](webapp/). See [live evaluation](reports/live-web-evaluation.md) and [submission checklist](FINAL_CHECKLIST.md). Run `node --test webapp/*.test.mjs webapp/test.mjs` from the repository root for its 298 regression tests. The updated research suite has 76 tests (374 total); the 30 synthetic scenarios are reported separately. See [the latest local regression](evaluation/finalization-2026-12-20.md).

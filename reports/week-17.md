@@ -1,6 +1,6 @@
 # Semester Week 17 Progress Report
 
-Prepared on 19 December 2026. This report summarizes the work completed by this date.
+Draft prepared on 19 December 2026, with a local pre-defense update on 20 December. Week 17 officially runs 21–22 December; update this draft with actual work completed in that window.
 
 ## Completed Work
 
@@ -98,3 +98,7 @@ As this is the final reporting week, the remaining activities before submission 
 Future improvements may include a larger student evaluation, verified automatic parent communication, improved agent response speed and further personalization.
 
 No future submission or defense outcome is claimed.
+
+## Pre-defense update (20 December, before Week 17)
+
+A local review assisted by ChatGPT repaired notebook links, aligned documentation and added five response-verification tests. The updated archive passed 76 research and 298 web tests, plus 30 separate synthetic scenarios. See [local verification](../evaluation/finalization-2026-12-20.md). These changes have not yet been committed, and the new live API run remains to be performed.
